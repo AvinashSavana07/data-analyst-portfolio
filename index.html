@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Alex Morgan - Final-Year Data Analyst & Business Intelligence Specialist. Turning raw data into predictive insights, SQL pipelines, and executive dashboards.">
+  <meta name="keywords" content="Data Analyst, Business Intelligence, SQL, Python, Tableau, Power BI, Portfolio, Machine Learning">
+  <meta name="author" content="Alex Morgan">
+  <title>Alex Morgan | Data Analyst & BI Specialist Portfolio</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js for Interactive Recruiter Sandbox -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-brand">
+        <span class="brand-icon">AM</span>
+        <span class="brand-name">Alex Morgan</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#playground" class="nav-link">Live Analytics</a></li>
+          <li><a href="#projects" class="nav-link">Case Studies</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+          <i data-lucide="moon" id="theme-icon"></i>
+        </button>
+
+        <!-- Resume CTA Button -->
+        <a href="#contact" class="btn btn-outline" style="display: none;" id="nav-resume-btn">Resume</a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="about">
+      <div class="container">
+        <div class="hero-content">
+          <!-- Availability Badge -->
+          <div class="hero-status">
+            <span class="badge badge-status" id="hero-status-badge">
+              <span class="status-dot"></span>
+              Available for Full-Time Roles & Internships • Graduating May 2026
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            Transforming complex data into <span class="highlight">actionable business decisions</span>.
+          </h1>
+
+          <p class="hero-bio" id="hero-bio">
+            Final-year Data Science student passionate about turning noisy datasets into clean SQL pipelines, predictive models, and executive dashboards that drive measurable growth and operational efficiency.
+          </p>
+
+          <div class="hero-credentials">
+            <span><i data-lucide="graduation-cap" style="width: 16px; height: 16px;"></i> <strong id="hero-degree">B.S. in Informatics & Data Science</strong></span>
+            <span><i data-lucide="award" style="width: 16px; height: 16px;"></i> GPA: <strong id="hero-gpa">3.84 / 4.0</strong></span>
+            <span><i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> <span id="hero-location">Seattle, WA (Open to Relocation & Remote)</span></span>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <i data-lucide="folder-git-2" style="width: 16px; height: 16px;"></i> Explore Case Studies
+            </a>
+            <a href="#resume" class="btn btn-outline" id="resume-download-btn">
+              <i data-lucide="file-text" style="width: 16px; height: 16px;"></i> Download Resume (PDF)
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <i data-lucide="mail" style="width: 16px; height: 16px;"></i> Get in Touch
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="hero-socials" id="hero-socials">
+            <a href="https://github.com" target="_blank" rel="noopener" class="social-link">
+              <i data-lucide="github" style="width: 14px; height: 14px;"></i> GitHub
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link">
+              <i data-lucide="linkedin" style="width: 14px; height: 14px;"></i> LinkedIn
+            </a>
+            <a href="https://public.tableau.com" target="_blank" rel="noopener" class="social-link">
+              <i data-lucide="bar-chart-2" style="width: 14px; height: 14px;"></i> Tableau Public
+            </a>
+            <a href="https://kaggle.com" target="_blank" rel="noopener" class="social-link">
+              <i data-lucide="database" style="width: 14px; height: 14px;"></i> Kaggle
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS HIGHLIGHT BANNER -->
+    <section class="metrics-section">
+      <div class="container">
+        <div class="metrics-grid" id="metrics-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DATA PLAYGROUND -->
+    <section class="sandbox-section" id="playground">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">// Interactive Data Storytelling</div>
+          <h2 class="section-title">Live Recruiter Analytics Playground</h2>
+          <p class="section-subtitle">
+            Demonstrating front-end data interaction and KPI monitoring. Toggle between metrics to inspect real-time trend updates and cohort signals.
+          </p>
+        </div>
+
+        <div class="sandbox-container">
+          <div class="sandbox-toolbar">
+            <div class="sandbox-tabs">
+              <button class="sandbox-tab active" data-metric="revenue">
+                <i data-lucide="trending-up" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i> Revenue ($K)
+              </button>
+              <button class="sandbox-tab" data-metric="churn">
+                <i data-lucide="user-minus" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i> Churn Rate (%)
+              </button>
+              <button class="sandbox-tab" data-metric="cac">
+                <i data-lucide="dollar-sign" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i> CAC ($)
+              </button>
+            </div>
+
+            <div class="sandbox-kpi-badge">
+              <div class="sandbox-kpi-val" id="sandbox-kpi-value">+126.8%</div>
+              <div class="sandbox-kpi-meta">
+                <strong id="sandbox-kpi-name">YoY Growth</strong><br>
+                <span id="sandbox-kpi-note">Sustained upward trend after Q2 cohort expansion</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sandbox-chart-wrapper">
+            <canvas id="sandboxChart"></canvas>
+          </div>
+
+          <div class="sandbox-footer">
+            <span><i data-lucide="info" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle;"></i> Simulated 12-Month Cohort Data • Built with Chart.js & Vanilla JS</span>
+            <span>Refreshes dynamically with active theme</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES & PROJECTS SECTION -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">// Featured Work</div>
+          <h2 class="section-title">Data Case Studies & Projects</h2>
+          <p class="section-subtitle">
+            Each project is anchored on real business questions, clean data extraction, rigorous statistical modeling, and stakeholder-ready deliverables.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="project-filter-bar">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="predictive">Predictive & ML</button>
+          <button class="filter-btn" data-filter="bi">Business Intelligence</button>
+          <button class="filter-btn" data-filter="sql">SQL & Operations</button>
+          <button class="filter-btn" data-filter="testing">A/B Testing & Stats</button>
+        </div>
+
+        <!-- Projects Grid Container -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">// Technical Competencies</div>
+          <h2 class="section-title">Skills & Toolset</h2>
+          <p class="section-subtitle">
+            Proficiencies across query optimization, statistical experimentation, predictive machine learning, and executive data presentation.
+          </p>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE: EXPERIENCE & EDUCATION -->
+    <section class="timeline-section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">// Background</div>
+          <h2 class="section-title">Experience & Education</h2>
+          <p class="section-subtitle">
+            Hands-on analytical internships, academic research, and formal training in quantitative problem solving.
+          </p>
+        </div>
+
+        <div class="timeline-layout">
+          <!-- Experience Column -->
+          <div>
+            <h3 class="timeline-column-title">
+              <i data-lucide="briefcase" style="width: 20px; height: 20px; color: var(--accent-primary);"></i> Work & Research Experience
+            </h3>
+            <div class="timeline-list" id="experience-list">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Education Column -->
+          <div>
+            <h3 class="timeline-column-title">
+              <i data-lucide="graduation-cap" style="width: 20px; height: 20px; color: var(--accent-primary);"></i> Education & Coursework
+            </h3>
+            <div class="timeline-list" id="education-list">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="cert-section" id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">// Verified Credentials</div>
+          <h2 class="section-title">Industry Certifications</h2>
+          <p class="section-subtitle">
+            Accredited validations of data engineering, SQL, and business intelligence mastery.
+          </p>
+        </div>
+
+        <div class="cert-grid" id="cert-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <h2 class="contact-info-title">Let's discuss data opportunities.</h2>
+            <p class="contact-info-desc">
+              I am actively seeking <strong>full-time Data Analyst, Business Intelligence, or Analytics Engineer roles</strong> starting in 2026. Have a question about my work or an open position? Let's connect!
+            </p>
+
+            <div class="contact-direct-actions">
+              <!-- One-Click Email Copy Box -->
+              <div class="email-copy-box" id="email-copy-box" title="Click to copy email address">
+                <span id="contact-email-text">alex.morgan.analytics@example.com</span>
+                <span class="copy-indicator">
+                  <i data-lucide="copy" style="width: 14px; height: 14px;"></i> Copy
+                </span>
+              </div>
+
+              <div style="font-size: 0.825rem; color: var(--text-muted); font-family: var(--font-mono); margin-top: 0.5rem;">
+                <i data-lucide="check-circle" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; color: var(--accent-emerald);"></i> Fast response within 24 hours.
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Message Form -->
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label class="form-label" for="contact-name">Your Name</label>
+              <input type="text" id="contact-name" class="form-input" placeholder="e.g. Sarah Jenkins (Recruiter)" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-email">Your Email</label>
+              <input type="email" id="contact-email" class="form-input" placeholder="sarah@company.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-message">Message</label>
+              <textarea id="contact-message" class="form-textarea" placeholder="Hi Alex, I came across your portfolio and would love to chat about a Data Analyst role on our team..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i data-lucide="send" style="width: 15px; height: 15px;"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        © <span id="current-year">2026</span> Alex Morgan. Designed with minimalism and precision.
+      </div>
+      <div class="footer-links">
+        <a href="#about">Top</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY DETAIL MODAL -->
+  <div class="modal-overlay" id="case-study-modal" aria-hidden="true" role="dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge" id="modal-badge">Machine Learning & Strategy</span>
+          <h3 class="modal-title" id="modal-title">Case Study Details</h3>
+        </div>
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">
+    <i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent-emerald);"></i>
+    <span id="toast-message">Email copied to clipboard!</span>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

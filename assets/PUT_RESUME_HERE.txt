@@ -1,0 +1,3 @@
+Drop your actual resume PDF here (e.g., Alex_Morgan_Resume.pdf).
+Then update `resumeUrl` in `js/data.js` to:
+`resumeUrl: "assets/Alex_Morgan_Resume.pdf"` (or your Google Drive / LinkedIn link).
