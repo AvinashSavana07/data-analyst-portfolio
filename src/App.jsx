@@ -58,7 +58,7 @@ export default function App() {
         return;
       }
     } catch {
-      // Fallback to guiding message below
+      // Fallback toast below
     }
 
     const connectEl = document.getElementById('connect');
@@ -67,7 +67,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0F14] text-[#F3F6F8]">
+    <div className="min-h-screen bg-[#091016] text-[#F1F5F9]">
       <Navbar
         brand={portfolioData.profile.brand}
         navLinks={portfolioData.navLinks}
@@ -79,9 +79,8 @@ export default function App() {
       <main>
         <Hero
           profile={portfolioData.profile}
-          highlight={portfolioData.heroHighlight}
+          testimonial={portfolioData.testimonial}
           orbitalTechStack={portfolioData.orbitalTechStack}
-          onInspectProject={() => setSelectedProject(portfolioData.projects[0])}
         />
 
         <SkillsSection categories={portfolioData.skillsCategories} />
@@ -117,9 +116,9 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 14 }}
             role="status"
-            className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 px-5 py-3 rounded-full glass-surface border-[#6BA4BF]/40 text-xs sm:text-sm font-medium text-[#F3F6F8] shadow-2xl"
+            className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 px-5 py-3 rounded-full glass-surface border-[#5895B0]/40 text-xs sm:text-sm font-medium text-[#F1F5F9] shadow-2xl"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#6BA4BF]" />
+            <CheckCircle2 className="w-4 h-4 text-[#5895B0]" />
             <span>{toast}</span>
           </motion.div>
         )}

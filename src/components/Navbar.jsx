@@ -15,23 +15,23 @@ export default function Navbar({ brand, navLinks, activeSection, onSelectSection
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        {/* Left: Brand Logo */}
+        {/* Left: Lowercase Bold Brand Logo */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F3F6F8] select-none"
+          className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F1F5F9] select-none"
         >
           {brand}
-          <span className="text-[#6BA4BF]">.</span>
+          <span className="text-[#5895B0]">.</span>
         </a>
 
-        {/* Center: Glassmorphic Pill Nav */}
+        {/* Center: Pill-Shaped Dark Glassmorphic Container */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-full glass-surface shadow-lg shadow-black/30"
+          className="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-full glass-surface shadow-lg shadow-black/35"
         >
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
@@ -45,15 +45,15 @@ export default function Navbar({ brand, navLinks, activeSection, onSelectSection
                 }}
                 className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 ${
                   isActive
-                    ? 'text-[#6BA4BF]'
-                    : 'text-[#9BB0BF] hover:text-[#F3F6F8]'
+                    ? 'text-[#5895B0]'
+                    : 'text-[#94A7B5] hover:text-[#F1F5F9]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#6BA4BF]/10 border border-[#6BA4BF]/30 -z-10"
+                    className="absolute inset-0 rounded-full bg-[#5895B0]/12 border border-[#5895B0]/30 -z-10"
                   />
                 )}
                 {link.label}
@@ -62,14 +62,14 @@ export default function Navbar({ brand, navLinks, activeSection, onSelectSection
           })}
         </nav>
 
-        {/* Right: Resume Pill Button + Mobile Trigger */}
+        {/* Right: Pill-Shaped Outline Resume Button + Mobile Toggle */}
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onDownloadResume}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#F3F6F8] border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] hover:border-[#6BA4BF]/60 hover:text-[#6BA4BF] transition-all duration-200 backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#F1F5F9] border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] hover:border-[#5895B0]/60 hover:text-[#5895B0] transition-all duration-200 backdrop-blur-md"
           >
-            <Download className="w-4 h-4 text-[#6BA4BF]" />
+            <Download className="w-4 h-4 text-[#5895B0]" />
             <span>Download Resume</span>
           </button>
 
@@ -77,7 +77,7 @@ export default function Navbar({ brand, navLinks, activeSection, onSelectSection
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="md:hidden w-10 h-10 rounded-full glass-surface flex items-center justify-center text-[#F3F6F8]"
+            className="md:hidden w-10 h-10 rounded-full glass-surface flex items-center justify-center text-[#F1F5F9]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -106,8 +106,8 @@ export default function Navbar({ brand, navLinks, activeSection, onSelectSection
                   }}
                   className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#6BA4BF]/15 text-[#6BA4BF]'
-                      : 'text-[#9BB0BF] hover:text-[#F3F6F8] hover:bg-white/[0.04]'
+                      ? 'bg-[#5895B0]/15 text-[#5895B0]'
+                      : 'text-[#94A7B5] hover:text-[#F1F5F9] hover:bg-white/[0.04]'
                   }`}
                 >
                   {link.label}
