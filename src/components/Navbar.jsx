@@ -2,7 +2,14 @@ import React, { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export default function Navbar({ brand, navLinks, activeSection, onSelectSection, onDownloadResume }) {
+export default function Navbar({
+  brand,
+  navLinks,
+  activeSection,
+  onSelectSection,
+  resumeUrl,
+  onDownloadResume,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLinkClick = (id) => {
@@ -13,7 +20,13 @@ export default function Navbar({ brand, navLinks, activeSection, onSelectSection
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-4">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-4 pb-3 transition-colors duration-300 ${
+        activeSection !== 'home'
+          ? 'bg-gradient-to-b from-[#091016]/90 via-[#091016]/60 to-transparent backdrop-blur-[2px]'
+          : ''
+      }`}
+    >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Left: Lowercase Bold Brand Logo */}
         <a
@@ -62,16 +75,17 @@ export default function Navbar({ brand, navLinks, activeSection, onSelectSection
           })}
         </nav>
 
-        {/* Right: Pill-Shaped Outline Resume Button + Mobile Toggle */}
+        {/* Right: Pill-Shaped Outline Resume Download Link + Mobile Toggle */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
+          <a
+            href={resumeUrl}
+            download="Avinash_Savana_Resume.pdf"
             onClick={onDownloadResume}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#F1F5F9] border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] hover:border-[#5895B0]/60 hover:text-[#5895B0] transition-all duration-200 backdrop-blur-md"
           >
             <Download className="w-4 h-4 text-[#5895B0]" />
             <span>Download Resume</span>
-          </button>
+          </a>
 
           <button
             type="button"

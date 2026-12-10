@@ -42,28 +42,8 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const handleDownloadResume = async () => {
-    const resumeUrl = portfolioData.profile.resumePath;
-    try {
-      const res = await fetch(resumeUrl, { method: 'HEAD' });
-      const contentType = res.headers.get('content-type') || '';
-      if (res.ok && contentType.includes('pdf')) {
-        const a = document.createElement('a');
-        a.href = resumeUrl;
-        a.download = 'Avinash_Savana_Resume.pdf';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        showToast('Downloading Resume PDF...');
-        return;
-      }
-    } catch {
-      // Fallback toast below
-    }
-
-    const connectEl = document.getElementById('connect');
-    if (connectEl) connectEl.scrollIntoView({ behavior: 'smooth' });
-    showToast('Drop your PDF at public/resume.pdf to enable 1-click download.');
+  const handleDownloadResume = () => {
+    showToast('Downloading Avinash_Savana_Resume.pdf...');
   };
 
   return (
@@ -73,6 +53,7 @@ export default function App() {
         navLinks={portfolioData.navLinks}
         activeSection={activeSection}
         onSelectSection={setActiveSection}
+        resumeUrl={portfolioData.profile.resumePath}
         onDownloadResume={handleDownloadResume}
       />
 

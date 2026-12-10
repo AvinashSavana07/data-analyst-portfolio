@@ -1,7 +1,0 @@
-Drop your resume PDF into this `public/` folder as:
-`public/resume.pdf`
-
-Also drop your 3D avatar image here as:
-`public/avatar.png`
-
-Both files are automatically served at `/resume.pdf` and `/avatar.png` by Vite.
