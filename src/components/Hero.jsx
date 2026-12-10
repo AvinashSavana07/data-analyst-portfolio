@@ -249,51 +249,19 @@ export default function Hero({
                 </motion.div>
               ))}
 
-              {/* Subtle Playful "Hi!" Greeting Pill Floating Above Raised Hand */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.75, y: 8 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  y: [0, -6, 0],
-                  rotate: [0, -10, 10, -10, 10, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.45, delay: 0.3 },
-                  scale: { duration: 0.45, delay: 0.3 },
-                  y: { duration: 3.4, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' },
-                  rotate: { duration: 1.8, repeat: Infinity, repeatDelay: 2.5, ease: 'easeInOut' },
-                }}
-                style={{ originX: 0.5, originY: 0.85 }}
-                className="absolute z-30 top-[23%] left-[19%] sm:left-[22%] px-3 py-1.5 rounded-full glass-surface border-[#5693AF]/45 shadow-xl"
-              >
-                <span className="font-display text-xs font-extrabold text-[#F1F5F9]">
-                  Hi!
-                </span>
-              </motion.div>
-
-              {/* Pixar 3D Waving Character Portrait */}
+              {/* Pixar 3D Character Portrait (Normal Calm Pose) */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
-                animate={{
-                  opacity: 1,
-                  y: [0, -5, 0],
-                  rotate: [0, -1.6, 1.6, -1.2, 1.2, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.6 },
-                  y: { duration: 4.8, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' },
-                  rotate: { duration: 2.4, repeat: Infinity, repeatDelay: 3, ease: 'easeInOut' },
-                }}
-                style={{ originX: 0.5, originY: 0.9 }}
-                className="relative z-10 w-[310px] sm:w-[375px] lg:w-[420px] flex items-end justify-center lg:ml-4"
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
+                className="relative z-10 w-[295px] sm:w-[360px] lg:w-[400px] flex items-end justify-center lg:ml-5"
               >
                 {!avatarFailed ? (
                   <img
                     src={profile.avatarPath}
-                    alt={`${profile.firstName} — Pixar 3D Data Analyst`}
+                    alt={`${profile.firstName} — 3D Data Analyst Avatar`}
                     onError={() => setAvatarFailed(true)}
-                    className="w-full h-auto max-h-[480px] object-contain object-bottom select-none drop-shadow-[0_24px_48px_rgba(8,15,22,0.9)]"
+                    className="w-full h-auto max-h-[475px] object-contain object-bottom select-none drop-shadow-[0_24px_48px_rgba(8,15,22,0.9)]"
                     style={{
                       maskImage:
                         'linear-gradient(to top, transparent 0%, black 14%, black 100%)',

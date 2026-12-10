@@ -1,28 +1,25 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, GraduationCap, Award, MapPin } from 'lucide-react';
+import { GraduationCap, Award, MapPin } from 'lucide-react';
 
 export default function TimelineSection({ timeline, certifications }) {
   return (
-    <section id="experience" className="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
+    <section id="education" className="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 max-w-2xl">
           <span className="inline-block text-xs font-mono uppercase tracking-widest text-[#5693AF] mb-3">
             // Background
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-[#F1F5F9] mb-3">
-            Experience &amp; Education
+            Education &amp; Certifications
           </h2>
           <p className="text-[#94A7B5] text-base">
-            Internship experience, B.Tech Data Science academics, and verified analytics certifications.
+            B.Tech Data Science academics and verified analytics certifications.
           </p>
         </div>
 
         <div className="relative pl-7 sm:pl-10 space-y-8 border-l border-[#5693AF]/25 mb-16">
           {timeline.map((item, idx) => {
-            const isExp = item.type === 'Experience';
-            const IconComp = isExp ? Briefcase : GraduationCap;
-
             return (
               <motion.div
                 key={item.role}
@@ -38,7 +35,7 @@ export default function TimelineSection({ timeline, certifications }) {
                   <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                     <div className="flex items-start gap-3.5">
                       <div className="w-11 h-11 rounded-2xl bg-[#5693AF]/15 border border-[#5693AF]/35 flex items-center justify-center text-[#5693AF] shrink-0">
-                        <IconComp className="w-5 h-5" />
+                        <GraduationCap className="w-5 h-5" />
                       </div>
                       <div>
                         <span className="text-xs font-mono uppercase tracking-wider text-[#8B9A6F] font-semibold">

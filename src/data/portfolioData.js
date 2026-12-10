@@ -28,7 +28,7 @@ export const portfolioData = {
     { id: 'home', label: 'Home' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
+    { id: 'education', label: 'Education' },
     { id: 'connect', label: 'Connect' },
   ],
 
@@ -184,7 +184,7 @@ WHERE sessions_90d < 5;`,
       featured: false,
       thumbnailType: 'grades',
       description:
-        'Structured academic analytics and GPA computation utility built during the CodeAlpha internship to track student score distributions, average benchmarks, and grade-band thresholds.',
+        'Structured academic analytics and GPA computation utility built to track student score distributions, average benchmarks, and grade-band thresholds.',
       metrics: [
         { label: 'Class Avg', value: '86.4%' },
         { label: 'Top Score', value: '98.0%' },
@@ -205,19 +205,6 @@ WHERE sessions_90d < 5;`,
   ],
 
   timeline: [
-    {
-      type: 'Experience',
-      role: 'Java Programming Intern',
-      organization: 'CodeAlpha',
-      period: 'Internship',
-      location: 'Remote',
-      highlights: [
-        'Engineered modular object-oriented Java applications including the Student Grade Tracker utility.',
-        'Applied structured collections, input validation, and clean algorithmic reporting.',
-        'Managed code milestones and iterative pull workflows via Git and GitHub.',
-      ],
-      tags: ['Java', 'OOP', 'Data Structures', 'Git & GitHub'],
-    },
     {
       type: 'Education',
       role: 'B.Tech in Computer Science and Engineering (Data Science)',
