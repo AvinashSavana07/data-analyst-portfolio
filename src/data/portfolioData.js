@@ -1,6 +1,6 @@
 /**
- * Central Portfolio Configuration — Savana Avinash
- * Deep Slate (#091016), Steel Sky Blue (#5895B0), Muted Olive (#8D9B71), Warm Khaki (#C7BEA5)
+ * Central Portfolio Configuration — Avinash Savana
+ * Pixar 3D Animation Theme • Deep Slate (#080F16), Steel Blue (#5693AF), Olive-Khaki (#8B9A6F, #C5BCA2)
  */
 
 export const portfolioData = {
@@ -10,7 +10,7 @@ export const portfolioData = {
     firstName: 'Avinash',
     role: 'Data Analyst',
     subtitle:
-      'I turn complex data into actionable insights, interactive dashboards, and visual stories that drive impact.',
+      'I turn complex data into actionable insights, interactive dashboards, and visual stories.',
     summary:
       'Final-year B.Tech CSE (Data Science) student (8.23 CGPA) at Mohan Babu University skilled in Python, SQL, Power BI, Tableau, Excel, and statistical storytelling—seeking entry-level Data Analyst roles.',
     location: 'Tirupati, Andhra Pradesh, India',
@@ -39,35 +39,34 @@ export const portfolioData = {
     role: 'Product Lead & Analytics Director',
   },
 
+  // 7 chunky 3D Pixar-style floating data icons along the 3 orbital rings
   orbitalTechStack: [
-    { id: 'python', name: 'Python', posClass: 'top-[4%] left-[12%] sm:left-[15%]', rotate: -10, delay: 0 },
-    { id: 'sql', name: 'SQL', posClass: 'top-[6%] right-[11%] sm:right-[13%]', rotate: 11, delay: 0.35 },
-    { id: 'powerbi', name: 'Power BI', posClass: 'top-[29%] -left-2 sm:left-[2%]', rotate: -8, delay: 0.7 },
-    { id: 'tableau', name: 'Tableau', posClass: 'top-[28%] -right-2 sm:right-[1%]', rotate: 9, delay: 1.05 },
-    { id: 'pandas', name: 'Pandas', posClass: 'top-[54%] -left-3 sm:left-[0%]', rotate: 7, delay: 1.4 },
-    { id: 'excel', name: 'Excel', posClass: 'top-[53%] -right-3 sm:right-[0%]', rotate: -9, delay: 1.75 },
-    { id: 'streamlit', name: 'Streamlit', posClass: 'bottom-[15%] left-[6%] sm:left-[9%]', rotate: -6, delay: 2.1 },
-    { id: 'github', name: 'Git / GitHub', posClass: 'bottom-[14%] right-[5%] sm:right-[8%]', rotate: 8, delay: 2.45 },
+    { id: 'python', name: 'Python', posClass: 'top-[4%] left-[12%] sm:left-[16%]', rotate: -10, delay: 0 },
+    { id: 'sql', name: 'SQL', posClass: 'top-[7%] right-[11%] sm:right-[14%]', rotate: 11, delay: 0.4 },
+    { id: 'powerbi', name: 'Power BI', posClass: 'top-[31%] -left-2 sm:left-[2%]', rotate: -8, delay: 0.8 },
+    { id: 'tableau', name: 'Tableau', posClass: 'top-[30%] -right-2 sm:right-[2%]', rotate: 9, delay: 1.2 },
+    { id: 'excel', name: 'Excel', posClass: 'top-[58%] -left-2 sm:left-[1%]', rotate: 7, delay: 1.6 },
+    { id: 'pandas', name: 'Pandas', posClass: 'top-[58%] -right-2 sm:right-[1%]', rotate: -9, delay: 2.0 },
+    { id: 'streamlit', name: 'Streamlit', posClass: 'bottom-[13%] left-[9%] sm:left-[12%]', rotate: -6, delay: 2.4 },
   ],
 
   skillsCategories: [
     {
-      title: 'Data Analytics & BI',
+      title: 'Data Analytics',
       accent: 'steel',
-      description: 'Executive dashboards, KPI modeling, and decision-ready visual storytelling.',
+      description: 'Exploratory insights, statistical testing, and narrative dashboards.',
       items: [
-        'Power BI (DAX)',
-        'Tableau',
         'Exploratory Data Analysis (EDA)',
         'Statistical Analysis',
         'Hypothesis Testing',
         'Data Storytelling',
+        'KPI Modeling',
       ],
     },
     {
-      title: 'Programming & Data Science',
+      title: 'Programming',
       accent: 'olive',
-      description: 'Data wrangling, numerical workflows, and analytical programming.',
+      description: 'Analytical scripting, numerical workflows, and object-oriented code.',
       items: [
         'Python',
         'SQL',
@@ -79,29 +78,29 @@ export const portfolioData = {
       ],
     },
     {
-      title: 'Databases',
+      title: 'BI Tools',
       accent: 'sand',
-      description: 'Relational data warehousing, star schemas, and complex analytical querying.',
+      description: 'Interactive executive dashboards and live analytical web apps.',
       items: [
-        'PostgreSQL',
-        'MySQL',
-        'SQLite',
-        'Star Schema Modeling',
-        'CTEs & Window Functions',
-        'ETL Pipelines',
+        'Power BI (DAX)',
+        'Tableau',
+        'Streamlit',
+        'Plotly',
+        'Matplotlib & Seaborn',
       ],
     },
     {
-      title: 'Tools',
+      title: 'Data Processing',
       accent: 'steel',
-      description: 'Spreadsheets, interactive web apps, and collaborative version control.',
+      description: 'Relational warehousing, spreadsheet models, and clean versioned workflows.',
       items: [
         'Microsoft Excel',
+        'PostgreSQL',
+        'MySQL',
+        'SQLite',
+        'ETL Pipelines',
+        'Star Schema Modeling',
         'Git & GitHub',
-        'Streamlit',
-        'Plotly',
-        'Jupyter Notebook',
-        'Power BI Desktop',
       ],
     },
   ],
@@ -159,7 +158,7 @@ ORDER BY g.fy_end_year;`,
       ],
       highlights: [
         'Segmented active vs. at-risk cohorts using SQL window functions and engagement decay windows',
-        'Surface key retention drivers (ticket latency & onboarding velocity) in clean interactive KPI views',
+        'Surfaces key retention drivers (ticket latency & onboarding velocity) in clean interactive KPI views',
       ],
       tags: ['Python', 'Pandas', 'PostgreSQL', 'Power BI', 'Tableau'],
       githubUrl: 'https://github.com/AvinashSavana07',

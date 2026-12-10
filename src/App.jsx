@@ -47,7 +47,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#091016] text-[#F1F5F9]">
+    <div className="min-h-screen pixar-canvas-bg text-[#F1F5F9]">
       <Navbar
         brand={portfolioData.profile.brand}
         navLinks={portfolioData.navLinks}
@@ -97,9 +97,9 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 14 }}
             role="status"
-            className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 px-5 py-3 rounded-full glass-surface border-[#5895B0]/40 text-xs sm:text-sm font-medium text-[#F1F5F9] shadow-2xl"
+            className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 px-5 py-3 rounded-full glass-surface border-[#5693AF]/45 text-xs sm:text-sm font-medium text-[#F1F5F9] shadow-2xl"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#5895B0]" />
+            <CheckCircle2 className="w-4 h-4 text-[#5693AF]" />
             <span>{toast}</span>
           </motion.div>
         )}

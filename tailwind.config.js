@@ -4,23 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#091016',
+        obsidian: '#080F16',
+        midnight: '#0D1620',
         steel: {
-          DEFAULT: '#5895B0',
-          dark: '#407D96',
-          glow: '#3B6B82',
+          DEFAULT: '#5693AF',
+          dark: '#437E99',
+          glow: '#3D839E',
         },
-        olive: '#8D9B71',
-        sand: '#C7BEA5',
+        olive: '#8B9A6F',
+        sand: '#C5BCA2',
         textPrimary: '#F1F5F9',
         textSecondary: '#94A7B5',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Nunito"', 'system-ui', 'sans-serif'],
+        display: ['"Nunito"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        steel: '0 0 36px rgba(88, 149, 176, 0.28)',
+        pixar: '0 20px 50px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+        steelGlow: '0 0 34px rgba(86, 147, 175, 0.34)',
       },
     },
   },

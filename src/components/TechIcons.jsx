@@ -1,138 +1,158 @@
 import React from 'react';
 
-export function TechBadgeIcon({ id, className = 'w-6 h-6' }) {
+/**
+ * Chunky, rounded Pixar-3D shaded data technology icons with soft volumetric gradients
+ */
+export function TechBadgeIcon({ id, className = 'w-7 h-7' }) {
   switch (id) {
     case 'python':
       return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pyBlue" x1="4" y1="4" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#60A5FA" />
+              <stop offset="100%" stopColor="#2563EB" />
+            </linearGradient>
+            <linearGradient id="pyGold" x1="14" y1="14" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FDE047" />
+              <stop offset="100%" stopColor="#EAB308" />
+            </linearGradient>
+          </defs>
           <path
-            d="M15.8 3.5c-6.2 0-5.8 2.7-5.8 2.7v2.8h5.9v.9H7.7s-3.9-.4-3.9 5.9 3.4 6.1 3.4 6.1h2.1v-2.9s-.1-3.4 3.3-3.4h5.7s3.2.1 3.2-3.1V6.8s.5-3.3-5.7-3.3Zm-3.2 1.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"
-            fill="#3776AB"
+            d="M17.8 4c-6.8 0-6.4 3-6.4 3v3.1h6.5v1H8.7s-4.4-.5-4.4 6.5 3.8 6.8 3.8 6.8h2.4v-3.2s-.1-3.8 3.7-3.8h6.3s3.5.1 3.5-3.4V7.6S24.6 4 17.8 4Zm-3.6 2.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"
+            fill="url(#pyBlue)"
           />
           <path
-            d="M16.2 28.5c6.2 0 5.8-2.7 5.8-2.7V23h-5.9v-.9h8.2s3.9.4 3.9-5.9-3.4-6.1-3.4-6.1h-2.1v2.9s.1 3.4-3.3 3.4h-5.7s-3.2-.1-3.2 3.1v5.7s-.5 3.3 5.7 3.3Zm3.2-1.9a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z"
-            fill="#FFD43B"
+            d="M18.2 32c6.8 0 6.4-3 6.4-3v-3.1h-6.5v-1h9.2s4.4.5 4.4-6.5-3.8-6.8-3.8-6.8h-2.4v3.2s.1 3.8-3.7 3.8h-6.3s-3.5-.1-3.5 3.4v6.4S11.4 32 18.2 32Zm3.6-2.1a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"
+            fill="url(#pyGold)"
           />
+          <ellipse cx="14.5" cy="7.5" rx="3.2" ry="0.9" fill="#FFFFFF" fillOpacity="0.35" />
         </svg>
       );
 
     case 'sql':
       return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
-          <ellipse cx="16" cy="7.5" rx="10" ry="3.8" fill="#5895B0" />
+        <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sqlTop" x1="8" y1="5" x2="28" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#93D2EC" />
+              <stop offset="100%" stopColor="#5693AF" />
+            </linearGradient>
+            <linearGradient id="sqlBody" x1="7" y1="10" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#5693AF" />
+              <stop offset="100%" stopColor="#264D60" />
+            </linearGradient>
+          </defs>
           <path
-            d="M6 7.5v6.2c0 2.1 4.5 3.8 10 3.8s10-1.7 10-3.8V7.5"
-            stroke="#7EC4DF"
-            strokeWidth="1.8"
-            fill="#3B6B82"
-            fillOpacity="0.65"
+            d="M7 10v16c0 2.8 4.9 5 11 5s11-2.2 11-5V10H7Z"
+            fill="url(#sqlBody)"
           />
-          <path
-            d="M6 13.7v6.2c0 2.1 4.5 3.8 10 3.8s10-1.7 10-3.8v-6.2"
-            stroke="#7EC4DF"
-            strokeWidth="1.8"
-            fill="#285063"
-            fillOpacity="0.7"
-          />
-          <path
-            d="M6 19.9v4.6c0 2.1 4.5 3.8 10 3.8s10-1.7 10-3.8v-4.6"
-            stroke="#7EC4DF"
-            strokeWidth="1.8"
-            fill="#1D3C4B"
-            fillOpacity="0.8"
-          />
+          <ellipse cx="18" cy="10" rx="11" ry="4.5" fill="url(#sqlTop)" />
+          <path d="M7 16c0 2.5 4.9 4.5 11 4.5S29 18.5 29 16" stroke="#A8DFF4" strokeOpacity="0.65" strokeWidth="1.8" />
+          <path d="M7 22c0 2.5 4.9 4.5 11 4.5S29 24.5 29 22" stroke="#A8DFF4" strokeOpacity="0.55" strokeWidth="1.8" />
+          <ellipse cx="14.5" cy="9" rx="4.2" ry="1.3" fill="#FFFFFF" fillOpacity="0.35" />
         </svg>
       );
 
     case 'powerbi':
       return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
-          <rect x="19" y="4" width="6.5" height="24" rx="2" fill="#F2C811" />
-          <rect x="12.5" y="10.5" width="6.5" height="17.5" rx="2" fill="#E6AD10" />
-          <rect x="6" y="17" width="6.5" height="11" rx="2" fill="#C98A08" />
+        <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pbi1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#FDE047" />
+              <stop offset="100%" stopColor="#CA8A04" />
+            </linearGradient>
+            <linearGradient id="pbi2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#FACC15" />
+              <stop offset="100%" stopColor="#A16207" />
+            </linearGradient>
+          </defs>
+          <rect x="21" y="4.5" width="8" height="27" rx="3" fill="url(#pbi1)" />
+          <rect x="14" y="11.5" width="8" height="20" rx="3" fill="url(#pbi2)" />
+          <rect x="7" y="18.5" width="8" height="13" rx="3" fill="#D97706" />
+          <rect x="22.5" y="6" width="2.2" height="8" rx="1.1" fill="#FFFFFF" fillOpacity="0.4" />
         </svg>
       );
 
     case 'tableau':
       return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
-          {/* Center cross */}
-          <path d="M16 11v10M11 16h10" stroke="#E97627" strokeWidth="2.4" strokeLinecap="round" />
-          {/* Top & bottom crosses */}
-          <path d="M16 3.5v4.5M13.8 5.75h4.4" stroke="#4E79A7" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M16 24v4.5M13.8 26.25h4.4" stroke="#59A14F" strokeWidth="1.8" strokeLinecap="round" />
-          {/* Left & right crosses */}
-          <path d="M5.75 13.8v4.4M3.5 16H8" stroke="#E15759" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M26.25 13.8v4.4M24 16h4.5" stroke="#EDC948" strokeWidth="1.8" strokeLinecap="round" />
-          {/* Corner accents */}
-          <path d="M9 7.5v3M7.5 9h3" stroke="#76B7B2" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M23 7.5v3M21.5 9h3" stroke="#B07AA1" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M9 21.5v3M7.5 23h3" stroke="#FF9DA7" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M23 21.5v3M21.5 23h3" stroke="#9C755F" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-      );
-
-    case 'pandas':
-      return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
-          {/* Stylized cute panda + dataframe bars */}
-          <circle cx="9.5" cy="9" r="3" fill="#F1F5F9" />
-          <circle cx="22.5" cy="9" r="3" fill="#F1F5F9" />
-          <circle cx="9.5" cy="9" r="1.5" fill="#1E293B" />
-          <circle cx="22.5" cy="9" r="1.5" fill="#1E293B" />
-          <circle cx="16" cy="17.5" r="9.5" fill="#F1F5F9" />
-          <ellipse cx="12.2" cy="16" rx="2.6" ry="3" transform="rotate(-12 12.2 16)" fill="#150458" />
-          <ellipse cx="19.8" cy="16" rx="2.6" ry="3" transform="rotate(12 19.8 16)" fill="#150458" />
-          <circle cx="12.5" cy="15.6" r="1" fill="#F1F5F9" />
-          <circle cx="19.5" cy="15.6" r="1" fill="#F1F5F9" />
-          <ellipse cx="16" cy="20.2" rx="1.7" ry="1.1" fill="#150458" />
-          <rect x="6" y="27.2" width="6" height="2" rx="1" fill="#FFCA00" />
-          <rect x="13" y="27.2" width="6" height="2" rx="1" fill="#E70488" />
-          <rect x="20" y="27.2" width="6" height="2" rx="1" fill="#5895B0" />
+        <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
+          <path d="M18 12v12M12 18h12" stroke="#FB923C" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M18 4v5M15.5 6.5h5" stroke="#60A5FA" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M18 27v5M15.5 29.5h5" stroke="#4ADE80" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M6.5 15.5v5M4 18h5" stroke="#F87171" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M29.5 15.5v5M27 18h5" stroke="#FACC15" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M10.2 8.2v3.6M8.4 10h3.6" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+          <path d="M25.8 8.2v3.6M24 10h3.6" stroke="#C084FC" strokeWidth="2" strokeLinecap="round" />
+          <path d="M10.2 24.2v3.6M8.4 26h3.6" stroke="#F472B6" strokeWidth="2" strokeLinecap="round" />
+          <path d="M25.8 24.2v3.6M24 26h3.6" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" />
         </svg>
       );
 
     case 'excel':
       return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
-          <rect x="10" y="5" width="17" height="22" rx="2.5" fill="#185C37" />
-          <rect x="18.5" y="5" width="8.5" height="7.5" rx="1" fill="#33C481" />
-          <rect x="18.5" y="12.5" width="8.5" height="7" fill="#21A366" />
-          <rect x="18.5" y="19.5" width="8.5" height="7.5" rx="1" fill="#107C41" />
-          <rect x="4.5" y="9" width="14" height="14" rx="2.5" fill="#107C41" />
-          <path
-            d="M8.8 12.6L14.2 19.4M14.2 12.6L8.8 19.4"
-            stroke="#FFFFFF"
-            strokeWidth="2.1"
-            strokeLinecap="round"
-          />
+        <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="xlBg" x1="10" y1="5" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#34D399" />
+              <stop offset="100%" stopColor="#047857" />
+            </linearGradient>
+            <linearGradient id="xlFront" x1="4" y1="10" x2="20" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#22C55E" />
+              <stop offset="100%" stopColor="#15803D" />
+            </linearGradient>
+          </defs>
+          <rect x="11" y="5" width="20" height="26" rx="4" fill="url(#xlBg)" />
+          <rect x="20.5" y="7.5" width="7.5" height="6" rx="1.5" fill="#A7F3D0" fillOpacity="0.45" />
+          <rect x="20.5" y="15" width="7.5" height="6" rx="1.5" fill="#A7F3D0" fillOpacity="0.35" />
+          <rect x="20.5" y="22.5" width="7.5" height="6" rx="1.5" fill="#A7F3D0" fillOpacity="0.28" />
+          <rect x="4" y="10" width="16.5" height="16.5" rx="4" fill="url(#xlFront)" stroke="#FFFFFF" strokeOpacity="0.28" strokeWidth="1" />
+          <path d="M9 14.5L15.5 22M15.5 14.5L9 22" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'pandas':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="pandaHead" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#CBD5E1" />
+            </radialGradient>
+          </defs>
+          <circle cx="10.5" cy="9.5" r="3.6" fill="#1E293B" />
+          <circle cx="25.5" cy="9.5" r="3.6" fill="#1E293B" />
+          <circle cx="18" cy="19" r="11" fill="url(#pandaHead)" />
+          <ellipse cx="13.5" cy="17.2" rx="3" ry="3.4" transform="rotate(-14 13.5 17.2)" fill="#1E1B4B" />
+          <ellipse cx="22.5" cy="17.2" rx="3" ry="3.4" transform="rotate(14 22.5 17.2)" fill="#1E1B4B" />
+          <circle cx="13.8" cy="16.8" r="1.2" fill="#FFFFFF" />
+          <circle cx="22.2" cy="16.8" r="1.2" fill="#FFFFFF" />
+          <ellipse cx="18" cy="22" rx="2.1" ry="1.3" fill="#1E1B4B" />
+          <rect x="7" y="30" width="6.5" height="2.4" rx="1.2" fill="#FACC15" />
+          <rect x="14.7" y="30" width="6.5" height="2.4" rx="1.2" fill="#EC4899" />
+          <rect x="22.5" y="30" width="6.5" height="2.4" rx="1.2" fill="#5693AF" />
         </svg>
       );
 
     case 'streamlit':
-      return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
-          <path
-            d="M4.5 11.5L16 24.5L27.5 11.5L21 15.2L16 7.5L11 15.2L4.5 11.5Z"
-            fill="#FF4B4B"
-          />
-          <path
-            d="M16 7.5L21 15.2L16 24.5L11 15.2L16 7.5Z"
-            fill="#FF7B7B"
-          />
-        </svg>
-      );
-
-    case 'github':
     default:
       return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="stCoral" x1="4" y1="8" x2="32" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FB7185" />
+              <stop offset="100%" stopColor="#E11D48" />
+            </linearGradient>
+          </defs>
           <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M16 4C9.37 4 4 9.37 4 16c0 5.31 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.69.82.58C24.56 25.8 28 21.31 28 16c0-6.63-5.37-12-12-12Z"
-            fill="#F1F5F9"
+            d="M4.5 13L18 28L31.5 13L23.5 17.5L18 8L12.5 17.5L4.5 13Z"
+            fill="url(#stCoral)"
+            stroke="#FFFFFF"
+            strokeOpacity="0.25"
+            strokeWidth="1"
+            strokeLinejoin="round"
           />
+          <path d="M18 8L23.5 17.5L18 28L12.5 17.5L18 8Z" fill="#FDA4AF" fillOpacity="0.45" />
         </svg>
       );
   }

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, Copy, Send, Check, MapPin } from 'lucide-react';
 
 export default function ConnectSection({ profile, onNotify }) {
@@ -33,24 +34,24 @@ export default function ConnectSection({ profile, onNotify }) {
         <div className="relative rounded-3xl glass-surface p-7 sm:p-10 lg:p-12 overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-28 -left-28 w-80 h-80 rounded-full bg-[#3B6B82]/25 blur-3xl"
+            className="pointer-events-none absolute -top-28 -left-28 w-80 h-80 rounded-full bg-[#3D839E]/25 blur-3xl"
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
-                <span className="inline-block text-xs font-mono uppercase tracking-widest text-[#5895B0] mb-3">
+                <span className="inline-block text-xs font-mono uppercase tracking-widest text-[#5693AF] mb-3">
                   // Connect
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#F1F5F9] mb-4">
+                <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-[#F1F5F9] mb-4">
                   Let&apos;s turn data into clear decisions.
                 </h2>
                 <p className="text-sm sm:text-base text-[#94A7B5] leading-relaxed mb-6 max-w-lg">
                   {profile.summary}
                 </p>
 
-                <div className="inline-flex items-center gap-2 text-xs font-mono text-[#C7BEA5] mb-6">
-                  <MapPin className="w-4 h-4 text-[#8D9B71]" />
+                <div className="inline-flex items-center gap-2 text-xs font-mono text-[#C5BCA2] mb-6">
+                  <MapPin className="w-4 h-4 text-[#8B9A6F]" />
                   <span>{profile.location}</span>
                 </div>
               </div>
@@ -59,12 +60,12 @@ export default function ConnectSection({ profile, onNotify }) {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="w-full sm:w-auto min-w-[290px] flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl bg-[#091016]/75 border border-white/15 hover:border-[#5895B0]/60 transition-colors text-left"
+                  className="w-full sm:w-auto min-w-[290px] flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl bg-[#080F16]/80 border border-white/15 hover:border-[#5693AF]/60 transition-colors text-left"
                 >
                   <span className="text-sm font-mono text-[#F1F5F9]">
                     {profile.email}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5895B0]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5693AF]">
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     {copied ? 'Copied' : 'Copy'}
                   </span>
@@ -75,7 +76,7 @@ export default function ConnectSection({ profile, onNotify }) {
                     href={profile.socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium glass-surface hover:border-[#5895B0]/60 hover:text-[#5895B0] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium glass-surface hover:border-[#5693AF]/60 hover:text-[#5693AF] transition-colors"
                   >
                     <Github className="w-4 h-4" />
                     GitHub (AvinashSavana07)
@@ -84,14 +85,14 @@ export default function ConnectSection({ profile, onNotify }) {
                     href={profile.socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium glass-surface hover:border-[#5895B0]/60 hover:text-[#5895B0] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium glass-surface hover:border-[#5693AF]/60 hover:text-[#5693AF] transition-colors"
                   >
                     <Linkedin className="w-4 h-4" />
                     LinkedIn
                   </a>
                   <a
                     href={profile.socials.email}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium glass-surface hover:border-[#5895B0]/60 hover:text-[#5895B0] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium glass-surface hover:border-[#5693AF]/60 hover:text-[#5693AF] transition-colors"
                   >
                     <Mail className="w-4 h-4" />
                     Email
@@ -115,7 +116,7 @@ export default function ConnectSection({ profile, onNotify }) {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Recruiter / Hiring Manager"
-                  className="w-full px-4 py-3 rounded-xl bg-[#091016]/80 border border-white/10 text-sm text-[#F1F5F9] placeholder-[#94A7B5]/50 focus:outline-none focus:border-[#5895B0]"
+                  className="w-full px-4 py-3 rounded-2xl bg-[#080F16]/85 border border-white/10 text-sm text-[#F1F5F9] placeholder-[#94A7B5]/50 focus:outline-none focus:border-[#5693AF]"
                 />
               </div>
 
@@ -133,7 +134,7 @@ export default function ConnectSection({ profile, onNotify }) {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="name@company.com"
-                  className="w-full px-4 py-3 rounded-xl bg-[#091016]/80 border border-white/10 text-sm text-[#F1F5F9] placeholder-[#94A7B5]/50 focus:outline-none focus:border-[#5895B0]"
+                  className="w-full px-4 py-3 rounded-2xl bg-[#080F16]/85 border border-white/10 text-sm text-[#F1F5F9] placeholder-[#94A7B5]/50 focus:outline-none focus:border-[#5693AF]"
                 />
               </div>
 
@@ -151,17 +152,20 @@ export default function ConnectSection({ profile, onNotify }) {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Hi Avinash, I'd love to discuss an entry-level Data Analyst role..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#091016]/80 border border-white/10 text-sm text-[#F1F5F9] placeholder-[#94A7B5]/50 focus:outline-none focus:border-[#5895B0] resize-y"
+                  className="w-full px-4 py-3 rounded-2xl bg-[#080F16]/85 border border-white/10 text-sm text-[#F1F5F9] placeholder-[#94A7B5]/50 focus:outline-none focus:border-[#5693AF] resize-y"
                 />
               </div>
 
-              <button
+              <motion.button
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                 type="submit"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#5895B0] hover:bg-[#407D96] text-[#091016] font-bold text-sm transition-all duration-200 shadow-[0_0_24px_rgba(88,149,176,0.28)]"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#5693AF] hover:bg-[#437E99] text-[#080F16] font-extrabold text-sm pixar-pill-3d transition-colors"
               >
                 <Send className="w-4 h-4" />
                 Send Message
-              </button>
+              </motion.button>
             </form>
           </div>
         </div>
