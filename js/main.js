@@ -1,33 +1,27 @@
 /**
- * Main Application Logic
- * Minimalistic Data Analyst Portfolio
+ * Main Application Logic — Avinash Savana Portfolio
+ * Renders editorial hero, stack strip, showcase gallery, real NTPC Chart.js explorer,
+ * filterable case studies, skill matrix, modal deep-dives, and contact actions.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Initialize State
-  let currentTheme = localStorage.getItem("portfolio-theme") || 
-    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  
   let currentMetricKey = "revenue";
   let sandboxChart = null;
 
-  // Set initial theme attribute
-  document.documentElement.setAttribute("data-theme", currentTheme);
-  updateThemeIcon(currentTheme);
-
-  // 2. Render Page Content from data.js
   renderProfile();
+  renderHeroPillars();
+  renderStackStrip();
+  renderEditorialAbout();
+  renderShowcaseGallery();
   renderMetrics();
   renderProjects("all");
   renderSkills();
-  renderTimeline();
-  renderCertifications();
+  renderOptionalCredentials();
+  renderContactSocials();
 
-  // 3. Initialize Interactive Sandbox Chart
   initSandboxChart();
 
-  // 4. Setup Event Listeners
-  setupThemeToggle();
+  setupNavbarScroll();
   setupFilterButtons();
   setupSandboxTabs();
   setupModalHandlers();
@@ -35,82 +29,192 @@ document.addEventListener("DOMContentLoaded", () => {
   setupContactForm();
   setupMobileNav();
 
-  // 5. Initialize Lucide Icons
   if (window.lucide) {
     lucide.createIcons();
   }
 });
 
 /**
- * Update Profile & Hero elements from data.js
+ * Sticky navbar scroll elevation
+ */
+function setupNavbarScroll() {
+  const navbar = document.getElementById("navbar");
+  if (!navbar) return;
+
+  const onScroll = () => {
+    if (window.scrollY > 30) {
+      navbar.classList.add("scrolled");
+    } else {
+      navbar.classList.remove("scrolled");
+    }
+  };
+
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+/**
+ * Populate Hero & Profile Fields
  */
 function renderProfile() {
   const profile = portfolioData.profile;
   if (!profile) return;
 
-  const heroBio = document.getElementById("hero-bio");
-  if (heroBio) heroBio.textContent = profile.bio;
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val) el.textContent = val;
+  };
 
-  const heroDegree = document.getElementById("hero-degree");
-  if (heroDegree) heroDegree.textContent = profile.degree;
+  setText("brand-name", profile.brandMark);
+  setText("hero-eyebrow", profile.eyebrow);
+  setText("hero-tagline", profile.tagline);
+  setText("hero-tagline-sub", profile.taglineSub);
+  setText("contact-email-text", profile.email);
 
-  const heroGpa = document.getElementById("hero-gpa");
-  if (heroGpa) heroGpa.textContent = profile.gpa;
-
-  const heroLocation = document.getElementById("hero-location");
-  if (heroLocation) heroLocation.textContent = profile.location;
-
-  const heroStatusBadge = document.getElementById("hero-status-badge");
-  if (heroStatusBadge) {
-    heroStatusBadge.innerHTML = `<span class="status-dot"></span> ${profile.statusBadge}`;
+  const heroTitle = document.getElementById("hero-title");
+  if (heroTitle && profile.headlineLine1 && profile.headlineLine2) {
+    heroTitle.innerHTML = `${escapeHtml(profile.headlineLine1)}<br>${escapeHtml(profile.headlineLine2)}`;
   }
 
-  const emailText = document.getElementById("contact-email-text");
-  if (emailText) emailText.textContent = profile.email;
+  const statusBadge = document.getElementById("hero-status-badge");
+  if (statusBadge && profile.statusBadge) {
+    statusBadge.innerHTML = `<span class="status-dot"></span> ${escapeHtml(profile.statusBadge)}`;
+  }
 
-  const resumeBtn = document.getElementById("resume-download-btn");
-  if (resumeBtn && profile.resumeUrl) {
-    resumeBtn.setAttribute("href", profile.resumeUrl);
-    if (profile.resumeUrl !== "#" && profile.resumeUrl !== "#resume") {
-      resumeBtn.setAttribute("target", "_blank");
-      resumeBtn.setAttribute("rel", "noopener");
+  const heroImg = document.getElementById("hero-visual-img");
+  if (heroImg && profile.heroImage) {
+    heroImg.src = profile.heroImage;
+  }
+
+  const quickLinks = document.getElementById("hero-quick-links");
+  if (quickLinks && profile.socials) {
+    const links = [];
+    if (profile.socials.streamlitApp) {
+      links.push(`
+        <a href="${profile.socials.streamlitApp}" target="_blank" rel="noopener" class="hero-chip-link">
+          <i data-lucide="activity"></i> Live Streamlit App
+        </a>
+      `);
     }
-  }
-
-  // Update Brand and Page Title
-  if (profile.name) {
-    const brandName = document.querySelector(".brand-name");
-    const brandIcon = document.querySelector(".brand-icon");
-    if (brandName) brandName.textContent = profile.name;
-    if (brandIcon) {
-      const initials = profile.name.split(" ").map(w => w[0]).join("").toUpperCase();
-      brandIcon.textContent = initials || "DA";
+    if (profile.socials.ntpcRepo) {
+      links.push(`
+        <a href="${profile.socials.ntpcRepo}" target="_blank" rel="noopener" class="hero-chip-link">
+          <i data-lucide="github"></i> NTPC Capstone
+        </a>
+      `);
     }
-    document.title = `${profile.name} | ${profile.role || "Data Analyst"} Portfolio`;
+    if (profile.resumeUrl && profile.resumeUrl !== "#contact") {
+      links.push(`
+        <a href="${profile.resumeUrl}" target="_blank" rel="noopener" class="hero-chip-link">
+          <i data-lucide="file-text"></i> Resume PDF
+        </a>
+      `);
+    }
+    quickLinks.innerHTML = links.join("");
   }
 
-  // Social Links
-  const socialsContainer = document.getElementById("hero-socials");
-  if (socialsContainer && profile.socials) {
-    socialsContainer.innerHTML = `
-      <a href="${profile.socials.github}" target="_blank" rel="noopener" class="social-link">
-        <i data-lucide="github" style="width: 14px; height: 14px;"></i> GitHub
-      </a>
-      <a href="${profile.socials.linkedin}" target="_blank" rel="noopener" class="social-link">
-        <i data-lucide="linkedin" style="width: 14px; height: 14px;"></i> LinkedIn
-      </a>
-      <a href="${profile.socials.tableau}" target="_blank" rel="noopener" class="social-link">
-        <i data-lucide="bar-chart-2" style="width: 14px; height: 14px;"></i> Tableau Public
-      </a>
-      <a href="${profile.socials.kaggle}" target="_blank" rel="noopener" class="social-link">
-        <i data-lucide="database" style="width: 14px; height: 14px;"></i> Kaggle
-      </a>
-    `;
+  if (profile.name && profile.role) {
+    document.title = `${profile.name} | ${profile.role}`;
   }
 }
 
 /**
- * Render Key Metric KPI Cards
+ * Render Hero Bottom 4-Column Numbered Index
+ */
+function renderHeroPillars() {
+  const container = document.getElementById("hero-pillars");
+  if (!container || !portfolioData.heroPillars) return;
+
+  container.innerHTML = portfolioData.heroPillars.map(item => `
+    <div class="hero-pillar">
+      <div class="hero-pillar-num">${escapeHtml(item.num)}</div>
+      <div class="hero-pillar-title">${escapeHtml(item.title)}</div>
+      <div class="hero-pillar-detail">${escapeHtml(item.detail)}</div>
+    </div>
+  `).join("");
+}
+
+/**
+ * Render Curved Dark Stack Strip Underneath Hero
+ */
+function renderStackStrip() {
+  const labelEl = document.getElementById("stack-shelf-label");
+  if (labelEl && portfolioData.stackStripLabel) {
+    labelEl.innerHTML = escapeHtml(portfolioData.stackStripLabel).replace(/\n/g, "<br>");
+  }
+
+  const container = document.getElementById("stack-logos");
+  if (!container || !portfolioData.stackTools) return;
+
+  container.innerHTML = portfolioData.stackTools.map(tool => `
+    <div class="stack-logo-item">
+      <i data-lucide="${escapeHtml(tool.icon)}"></i>
+      <span>${escapeHtml(tool.name)}</span>
+    </div>
+  `).join("");
+}
+
+/**
+ * Render Editorial About Intro
+ */
+function renderEditorialAbout() {
+  const about = portfolioData.editorialAbout;
+  if (!about) return;
+
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val) el.textContent = val;
+  };
+
+  setText("about-eyebrow", about.eyebrow);
+  setText("about-title", about.title);
+  setText("about-desc", about.description);
+  setText("about-cta-caption", about.ctaCaption);
+  setText("about-cta-label", about.ctaLabel);
+}
+
+/**
+ * Render 3-Card Studio Showcase Gallery
+ */
+function renderShowcaseGallery() {
+  const container = document.getElementById("showcase-gallery");
+  if (!container || !portfolioData.showcaseCards) return;
+
+  container.innerHTML = portfolioData.showcaseCards.map(card => `
+    <article class="showcase-card" data-project-id="${escapeHtml(card.projectId)}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(card.title)}">
+      <div class="showcase-thumb-wrap">
+        <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.title)}" class="showcase-thumb-img" loading="lazy">
+      </div>
+      <div class="showcase-meta">
+        <div>
+          <div class="showcase-tag">${escapeHtml(card.tag)}</div>
+          <h3 class="showcase-title">${escapeHtml(card.title)}</h3>
+          <p class="showcase-caption">${escapeHtml(card.caption)}</p>
+        </div>
+        <span class="showcase-arrow" aria-hidden="true">
+          <i data-lucide="arrow-up-right"></i>
+        </span>
+      </div>
+    </article>
+  `).join("");
+
+  container.querySelectorAll(".showcase-card").forEach(card => {
+    const open = () => {
+      const pid = card.getAttribute("data-project-id");
+      if (pid) openCaseStudyModal(pid);
+    };
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
+/**
+ * Render Key Metrics Row
  */
 function renderMetrics() {
   const container = document.getElementById("metrics-grid");
@@ -118,89 +222,93 @@ function renderMetrics() {
 
   container.innerHTML = portfolioData.metrics.map(m => `
     <div class="metric-card">
-      <div class="metric-value">${m.value}</div>
-      <div class="metric-label">${m.label}</div>
+      <div class="metric-value">${escapeHtml(m.value)}</div>
+      <div class="metric-label">${escapeHtml(m.label)}</div>
     </div>
   `).join("");
 }
 
 /**
- * Render Projects with dynamic category filtering
+ * Render Filterable Projects & Analytical Modules
  */
-function renderProjects(category = "all") {
+function renderProjects(filter = "all") {
   const container = document.getElementById("projects-grid");
   if (!container || !portfolioData.projects) return;
 
-  const filtered = category === "all" 
-    ? portfolioData.projects 
-    : portfolioData.projects.filter(p => p.category === category);
+  const filtered = filter === "all"
+    ? portfolioData.projects
+    : portfolioData.projects.filter(p => (p.categories || [p.category]).includes(filter));
 
   if (filtered.length === 0) {
-    container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No projects found in this category.</div>`;
+    container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">No case studies match this filter yet.</div>`;
     return;
   }
 
-  container.innerHTML = filtered.map(project => `
-    <article class="project-card" data-id="${project.id}">
-      <div>
-        <div class="project-card-header">
-          <span class="project-category-tag">${project.badge || project.category}</span>
-          <h3 class="project-title">${project.title}</h3>
+  container.innerHTML = filtered.map(project => {
+    const isFeatured = Boolean(project.featured && filter === "all");
+    return `
+      <article class="project-card ${isFeatured ? "featured" : ""}" data-id="${escapeHtml(project.id)}">
+        <div>
+          <span class="project-category-tag">${escapeHtml(project.badge || project.category)}</span>
+          <h3 class="project-title">${escapeHtml(project.title)}</h3>
+          <p class="project-summary">${escapeHtml(project.summary)}</p>
+
+          <div class="project-impact-box">
+            <strong>Key Impact:</strong> ${escapeHtml(project.impact)}
+          </div>
+
+          <div class="project-tools">
+            ${project.tools.map(tool => `<span class="badge-tag">${escapeHtml(tool)}</span>`).join("")}
+          </div>
+
+          <div class="project-card-footer">
+            <button type="button" class="btn btn-accent-outline view-case-study-btn" data-id="${escapeHtml(project.id)}">
+              <i data-lucide="file-code-2"></i> View Case Study
+            </button>
+
+            <div class="project-links">
+              ${project.links.github ? `
+                <a href="${project.links.github}" target="_blank" rel="noopener" class="icon-btn" title="GitHub Repository">
+                  <i data-lucide="github"></i>
+                </a>` : ""}
+              ${project.links.demo && project.links.demo !== "#" ? `
+                <a href="${project.links.demo}" target="_blank" rel="noopener" class="icon-btn" title="Live Streamlit Dashboard">
+                  <i data-lucide="external-link"></i>
+                </a>` : ""}
+            </div>
+          </div>
         </div>
 
-        <p class="project-summary">${project.summary}</p>
-
-        <div class="project-impact-box">
-          <strong>Key Impact:</strong> ${project.impact}
-        </div>
-
-        <div class="project-tools">
-          ${project.tools.map(tool => `<span class="badge badge-tag">${tool}</span>`).join("")}
-        </div>
-      </div>
-
-      <div class="project-card-footer">
-        <button class="btn btn-outline view-case-study-btn" data-id="${project.id}" style="font-size: 0.8rem; padding: 0.45rem 0.9rem;">
-          <i data-lucide="file-code" style="width: 14px; height: 14px;"></i> View Case Study
-        </button>
-
-        <div class="project-links">
-          ${project.links.github ? `
-            <a href="${project.links.github}" target="_blank" rel="noopener" class="icon-btn" title="GitHub Repository">
-              <i data-lucide="github" style="width: 15px; height: 15px;"></i>
-            </a>` : ""}
-          ${project.links.demo && project.links.demo !== "#" ? `
-            <a href="${project.links.demo}" target="_blank" rel="noopener" class="icon-btn" title="Live Dashboard">
-              <i data-lucide="external-link" style="width: 15px; height: 15px;"></i>
-            </a>` : ""}
-        </div>
-      </div>
-    </article>
-  `).join("");
+        ${isFeatured && project.image ? `
+          <div class="project-featured-visual">
+            <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" loading="lazy">
+          </div>
+        ` : ""}
+      </article>
+    `;
+  }).join("");
 
   if (window.lucide) lucide.createIcons();
 
-  // Attach modal trigger listeners
   container.querySelectorAll(".view-case-study-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-id");
-      openCaseStudyModal(id);
+      openCaseStudyModal(btn.getAttribute("data-id"));
     });
   });
 }
 
 /**
- * Render Technical Skills Grid
+ * Render Skills Matrix
  */
 function renderSkills() {
   const container = document.getElementById("skills-grid");
   if (!container || !portfolioData.skills) return;
 
   const categories = [
-    { key: "languages", title: "Languages & Querying", icon: "code" },
+    { key: "languages", title: "Languages & Querying", icon: "code-2" },
     { key: "biTools", title: "BI & Visualization", icon: "bar-chart-3" },
     { key: "methodologies", title: "Analytics & Statistics", icon: "brain-circuit" },
-    { key: "engineering", title: "Data Pipelines & Tools", icon: "database" }
+    { key: "engineering", title: "Warehousing & ETL", icon: "database" }
   ];
 
   container.innerHTML = categories.map(cat => {
@@ -208,14 +316,14 @@ function renderSkills() {
     return `
       <div class="skill-category-card">
         <div class="skill-cat-title">
-          <i data-lucide="${cat.icon}" style="width: 18px; height: 18px; color: var(--accent-primary);"></i>
-          ${cat.title}
+          <span class="skill-cat-icon"><i data-lucide="${cat.icon}"></i></span>
+          <span>${escapeHtml(cat.title)}</span>
         </div>
         <ul class="skill-list">
           ${list.map(item => `
             <li>
-              <div class="skill-item-name">${item.name}</div>
-              <div class="skill-item-detail">${item.level}</div>
+              <div class="skill-item-name">${escapeHtml(item.name)}</div>
+              <div class="skill-item-detail">${escapeHtml(item.level)}</div>
             </li>
           `).join("")}
         </ul>
@@ -225,131 +333,148 @@ function renderSkills() {
 }
 
 /**
- * Render Experience & Education Timelines
+ * Render Optional Experience, Education & Certifications (only if populated)
  */
-function renderTimeline() {
-  const expContainer = document.getElementById("experience-list");
-  const eduContainer = document.getElementById("education-list");
+function renderOptionalCredentials() {
+  const exp = portfolioData.experience || [];
+  const edu = portfolioData.education || [];
+  const certs = portfolioData.certifications || [];
 
-  if (expContainer && portfolioData.experience) {
-    expContainer.innerHTML = portfolioData.experience.map(exp => `
-      <div class="timeline-item">
-        <div class="timeline-header">
-          <h4 class="timeline-role">${exp.role}</h4>
-          <div class="timeline-company">${exp.company} • ${exp.location}</div>
-          <div class="timeline-meta">${exp.period}</div>
+  const timelineSection = document.getElementById("experience");
+  if (timelineSection && (exp.length > 0 || edu.length > 0)) {
+    timelineSection.hidden = false;
+    const expList = document.getElementById("experience-list");
+    const eduList = document.getElementById("education-list");
+
+    if (expList) {
+      expList.innerHTML = exp.map(item => `
+        <div class="timeline-item">
+          <h4 class="timeline-role">${escapeHtml(item.role)}</h4>
+          <div class="timeline-company">${escapeHtml(item.company)} • ${escapeHtml(item.location)}</div>
+          <div class="timeline-meta">${escapeHtml(item.period)}</div>
+          <ul class="timeline-bullets">${(item.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
         </div>
-        <ul class="timeline-bullets">
-          ${exp.bullets.map(b => `<li>${b}</li>`).join("")}
-        </ul>
-      </div>
-    `).join("");
+      `).join("");
+    }
+
+    if (eduList) {
+      eduList.innerHTML = edu.map(item => `
+        <div class="timeline-item">
+          <h4 class="timeline-role">${escapeHtml(item.degree)}</h4>
+          <div class="timeline-company">${escapeHtml(item.institution)}</div>
+          <div class="timeline-meta">${escapeHtml(item.period)}${item.gpa ? ` • GPA: ${escapeHtml(item.gpa)}` : ""}</div>
+        </div>
+      `).join("");
+    }
   }
 
-  if (eduContainer && portfolioData.education) {
-    eduContainer.innerHTML = portfolioData.education.map(edu => `
-      <div class="timeline-item">
-        <div class="timeline-header">
-          <h4 class="timeline-role">${edu.degree}</h4>
-          <div class="timeline-company">${edu.institution}</div>
-          <div class="timeline-meta">${edu.period} • GPA: ${edu.gpa}</div>
+  const certSection = document.getElementById("certifications");
+  if (certSection && certs.length > 0) {
+    certSection.hidden = false;
+    const certGrid = document.getElementById("cert-grid");
+    if (certGrid) {
+      certGrid.innerHTML = certs.map(c => `
+        <div class="cert-card">
+          <div class="showcase-tag">${escapeHtml(c.issuer)} • ${escapeHtml(c.date)}</div>
+          <h4 class="project-title" style="font-size: 1.05rem;">${escapeHtml(c.name)}</h4>
+          <p class="skill-item-detail">${escapeHtml(c.skills)}</p>
         </div>
-        <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-top: 0.75rem;">
-          Key Quantitative Coursework:
-        </div>
-        <div class="coursework-chips">
-          ${edu.coursework.map(course => `<span class="badge badge-tag">${course}</span>`).join("")}
-        </div>
-      </div>
-    `).join("");
+      `).join("");
+    }
   }
 }
 
 /**
- * Render Certifications
+ * Populate Contact Social Links
  */
-function renderCertifications() {
-  const container = document.getElementById("cert-grid");
-  if (!container || !portfolioData.certifications) return;
+function renderContactSocials() {
+  const container = document.getElementById("contact-socials");
+  const socials = portfolioData.profile?.socials;
+  if (!container || !socials) return;
 
-  container.innerHTML = portfolioData.certifications.map(cert => `
-    <div class="cert-card">
-      <div>
-        <div class="cert-issuer">${cert.issuer} • ${cert.date}</div>
-        <h4 class="cert-name">${cert.name}</h4>
-        <div class="cert-skills">Skills: ${cert.skills}</div>
-      </div>
-      <div>
-        ${cert.credentialUrl && cert.credentialUrl !== "#" ? `
-          <a href="${cert.credentialUrl}" target="_blank" rel="noopener" class="btn btn-outline" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;">
-            <i data-lucide="check-circle-2" style="width: 13px; height: 13px; color: var(--accent-emerald);"></i> Verify Credential
-          </a>` : ""}
-      </div>
-    </div>
-  `).join("");
+  const items = [];
+  if (socials.github) {
+    items.push(`<a href="${socials.github}" target="_blank" rel="noopener" class="social-link"><i data-lucide="github"></i> GitHub Profile</a>`);
+  }
+  if (socials.ntpcRepo) {
+    items.push(`<a href="${socials.ntpcRepo}" target="_blank" rel="noopener" class="social-link"><i data-lucide="folder-git-2"></i> NTPC Repo</a>`);
+  }
+  if (socials.streamlitApp) {
+    items.push(`<a href="${socials.streamlitApp}" target="_blank" rel="noopener" class="social-link"><i data-lucide="activity"></i> Live Streamlit App</a>`);
+  }
+  if (socials.linkedin) {
+    items.push(`<a href="${socials.linkedin}" target="_blank" rel="noopener" class="social-link"><i data-lucide="linkedin"></i> LinkedIn</a>`);
+  }
+  if (socials.kaggle) {
+    items.push(`<a href="${socials.kaggle}" target="_blank" rel="noopener" class="social-link"><i data-lucide="database"></i> Kaggle</a>`);
+  }
+
+  container.innerHTML = items.join("");
 }
 
 /**
- * Initialize Interactive Chart.js Sandbox
+ * Initialize Dual-Series Chart.js Explorer with Real NTPC Datasets
  */
 function initSandboxChart() {
   const canvas = document.getElementById("sandboxChart");
-  if (!canvas) return;
+  if (!canvas || typeof Chart === "undefined") return;
 
   const ctx = canvas.getContext("2d");
   const metric = portfolioData.interactiveSandbox.datasets[currentMetricKey];
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-
-  const gridColor = isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(0, 0, 0, 0.06)";
-  const textColor = isDark ? "#94a3b8" : "#64748b";
+  const descEl = document.getElementById("sandbox-description");
+  if (descEl && portfolioData.interactiveSandbox.description) {
+    descEl.textContent = portfolioData.interactiveSandbox.description;
+  }
 
   sandboxChart = new Chart(ctx, {
     type: "line",
     data: {
       labels: metric.labels,
-      datasets: [{
-        label: metric.title,
-        data: metric.values,
-        borderColor: metric.accentColor,
-        backgroundColor: createGradient(ctx, metric.accentColor),
-        fill: true,
-        tension: 0.35,
-        borderWidth: 2.5,
-        pointBackgroundColor: metric.accentColor,
-        pointBorderColor: isDark ? "#0f172a" : "#ffffff",
-        pointBorderWidth: 2,
-        pointRadius: 4,
-        pointHoverRadius: 6
-      }]
+      datasets: buildDatasets(ctx, metric)
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      interaction: {
+        mode: "index",
+        intersect: false
+      },
       plugins: {
-        legend: { display: false },
+        legend: {
+          display: true,
+          position: "top",
+          align: "end",
+          labels: {
+            color: "#a1a1aa",
+            boxWidth: 10,
+            usePointStyle: true,
+            font: { family: "JetBrains Mono", size: 11 }
+          }
+        },
         tooltip: {
-          backgroundColor: isDark ? "#1e293b" : "#ffffff",
-          titleColor: isDark ? "#f8fafc" : "#0f172a",
-          bodyColor: isDark ? "#94a3b8" : "#475569",
-          borderColor: isDark ? "#334155" : "#e2e8f0",
+          backgroundColor: "#141416",
+          titleColor: "#ffffff",
+          bodyColor: "#d4d4d8",
+          borderColor: "rgba(255, 90, 20, 0.45)",
           borderWidth: 1,
-          padding: 10,
-          displayColors: false,
+          padding: 12,
           callbacks: {
-            label: function(context) {
-              return ` ${metric.title}: ${context.parsed.y}`;
+            label: (context) => {
+              const prefix = metric.unitPrefix || "";
+              const suffix = metric.unitSuffix || "";
+              return ` ${context.dataset.label}: ${prefix}${context.parsed.y}${suffix}`;
             }
           }
         }
       },
       scales: {
         x: {
-          grid: { color: gridColor },
-          ticks: { color: textColor, font: { family: "JetBrains Mono", size: 11 } }
+          grid: { color: "rgba(255, 255, 255, 0.05)" },
+          ticks: { color: "#8e8e98", font: { family: "JetBrains Mono", size: 11 } }
         },
         y: {
-          grid: { color: gridColor },
-          ticks: { color: textColor, font: { family: "JetBrains Mono", size: 11 } }
+          grid: { color: "rgba(255, 255, 255, 0.05)" },
+          ticks: { color: "#8e8e98", font: { family: "JetBrains Mono", size: 11 } }
         }
       }
     }
@@ -358,19 +483,52 @@ function initSandboxChart() {
   updateSandboxKPI(metric);
 }
 
-/**
- * Creates subtle gradient under Chart.js lines
- */
+function buildDatasets(ctx, metric) {
+  const datasets = [
+    {
+      label: metric.title,
+      data: metric.values,
+      borderColor: metric.accentColor,
+      backgroundColor: createGradient(ctx, metric.accentColor),
+      fill: true,
+      tension: 0.35,
+      borderWidth: 2.75,
+      pointBackgroundColor: metric.accentColor,
+      pointBorderColor: "#0a0a0a",
+      pointBorderWidth: 2,
+      pointRadius: 4,
+      pointHoverRadius: 6
+    }
+  ];
+
+  if (metric.secondaryValues && metric.secondaryLabel) {
+    datasets.push({
+      label: metric.secondaryLabel,
+      data: metric.secondaryValues,
+      borderColor: metric.secondaryColor || "#94a3b8",
+      backgroundColor: "transparent",
+      borderDash: [5, 5],
+      fill: false,
+      tension: 0.35,
+      borderWidth: 2,
+      pointBackgroundColor: metric.secondaryColor || "#94a3b8",
+      pointBorderColor: "#0a0a0a",
+      pointBorderWidth: 2,
+      pointRadius: 3.5,
+      pointHoverRadius: 5.5
+    });
+  }
+
+  return datasets;
+}
+
 function createGradient(ctx, hexColor) {
-  const gradient = ctx.createLinearGradient(0, 0, 0, 260);
-  gradient.addColorStop(0, hexColor + "33"); // 20% opacity
-  gradient.addColorStop(1, hexColor + "00"); // 0% opacity
+  const gradient = ctx.createLinearGradient(0, 0, 0, 290);
+  gradient.addColorStop(0, hexColor + "44");
+  gradient.addColorStop(1, hexColor + "00");
   return gradient;
 }
 
-/**
- * Update sandbox KPI badge display
- */
 function updateSandboxKPI(metric) {
   const kpiVal = document.getElementById("sandbox-kpi-value");
   const kpiName = document.getElementById("sandbox-kpi-name");
@@ -384,113 +542,108 @@ function updateSandboxKPI(metric) {
   if (kpiNote) kpiNote.textContent = metric.kpiNote;
 }
 
-/**
- * Setup Sandbox Metric Tab switching
- */
 function setupSandboxTabs() {
   const tabs = document.querySelectorAll(".sandbox-tab");
   tabs.forEach(tab => {
     tab.addEventListener("click", () => {
-      tabs.forEach(t => t.classList.remove("active"));
+      tabs.forEach(t => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
       tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
 
       currentMetricKey = tab.getAttribute("data-metric");
       const metric = portfolioData.interactiveSandbox.datasets[currentMetricKey];
-
       if (sandboxChart && metric) {
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        const ctx = sandboxChart.ctx;
-
         sandboxChart.data.labels = metric.labels;
-        sandboxChart.data.datasets[0].label = metric.title;
-        sandboxChart.data.datasets[0].data = metric.values;
-        sandboxChart.data.datasets[0].borderColor = metric.accentColor;
-        sandboxChart.data.datasets[0].backgroundColor = createGradient(ctx, metric.accentColor);
-        sandboxChart.data.datasets[0].pointBackgroundColor = metric.accentColor;
+        sandboxChart.data.datasets = buildDatasets(sandboxChart.ctx, metric);
         sandboxChart.update();
-
         updateSandboxKPI(metric);
       }
     });
   });
 }
 
-/**
- * Project category filter buttons
- */
 function setupFilterButtons() {
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  filterBtns.forEach(btn => {
+  const buttons = document.querySelectorAll(".filter-btn");
+  buttons.forEach(btn => {
     btn.addEventListener("click", () => {
-      filterBtns.forEach(b => b.classList.remove("active"));
+      buttons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      const filter = btn.getAttribute("data-filter");
-      renderProjects(filter);
+      renderProjects(btn.getAttribute("data-filter"));
     });
   });
 }
 
 /**
- * Open Case Study Detailed Modal
+ * Open Detailed Case Study Modal
  */
 function openCaseStudyModal(projectId) {
   const project = portfolioData.projects.find(p => p.id === projectId);
   if (!project) return;
 
   const modal = document.getElementById("case-study-modal");
-  const modalBadge = document.getElementById("modal-badge");
-  const modalTitle = document.getElementById("modal-title");
-  const modalBody = document.getElementById("modal-body");
+  const badge = document.getElementById("modal-badge");
+  const title = document.getElementById("modal-title");
+  const body = document.getElementById("modal-body");
 
-  modalBadge.textContent = project.badge || project.category.toUpperCase();
-  modalTitle.textContent = project.title;
+  badge.textContent = project.badge || "Case Study";
+  title.textContent = project.title;
 
   const cs = project.caseStudy || {};
 
-  modalBody.innerHTML = `
+  body.innerHTML = `
+    ${project.image ? `
+      <div class="modal-preview-banner">
+        <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}">
+      </div>
+    ` : ""}
+
     <div>
-      <div class="modal-section-title">// 01. Business Problem & Objective</div>
-      <p style="color: var(--text-secondary); line-height: 1.6;">${cs.problem || project.summary}</p>
+      <div class="modal-section-title">// 01. Business Problem &amp; Objective</div>
+      <p style="color: var(--text-secondary); line-height: 1.65;">${escapeHtml(cs.problem || project.summary)}</p>
     </div>
 
     <div>
-      <div class="modal-section-title">// 02. Dataset & Scope</div>
-      <p style="color: var(--text-secondary); line-height: 1.6;">${cs.dataset || "Multi-source tabular datasets cleaned and staged."}</p>
+      <div class="modal-section-title">// 02. Dataset &amp; Provenance</div>
+      <p style="color: var(--text-secondary); line-height: 1.65;">${escapeHtml(cs.dataset || "")}</p>
     </div>
 
     ${cs.methodology ? `
       <div>
         <div class="modal-section-title">// 03. Analytical Methodology</div>
         <ul class="modal-list">
-          ${cs.methodology.map(m => `<li>${m}</li>`).join("")}
+          ${cs.methodology.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
         </ul>
       </div>
     ` : ""}
 
     ${cs.sqlSnippet ? `
       <div>
-        <div class="modal-section-title">// 04. SQL Pipeline / Transformation Logic</div>
+        <div class="modal-section-title">${escapeHtml(cs.codeTitle || "// 04. Code & Query Logic")}</div>
         <pre class="code-block"><code>${escapeHtml(cs.sqlSnippet)}</code></pre>
       </div>
     ` : ""}
 
     ${cs.keyFindings ? `
       <div>
-        <div class="modal-section-title">// 05. Key Business Findings & Recommendations</div>
+        <div class="modal-section-title">// 05. Key Business Findings</div>
         <ul class="modal-list">
-          ${cs.keyFindings.map(f => `<li><strong>•</strong> ${f}</li>`).join("")}
+          ${cs.keyFindings.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
         </ul>
       </div>
     ` : ""}
 
-    <div style="display: flex; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+    <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; padding-top: 1.15rem; border-top: 1px solid var(--border-subtle);">
       ${project.links.github ? `
-        <a href="${project.links.github}" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 0.85rem;">
-          <i data-lucide="github" style="width: 15px; height: 15px;"></i> View Full Repository
+        <a href="${project.links.github}" target="_blank" rel="noopener" class="btn btn-accent-outline">
+          <i data-lucide="github"></i> View Repository
         </a>` : ""}
       ${project.links.demo && project.links.demo !== "#" ? `
-        <a href="${project.links.demo}" target="_blank" rel="noopener" class="btn btn-outline" style="font-size: 0.85rem;">
-          <i data-lucide="external-link" style="width: 15px; height: 15px;"></i> Open Live Dashboard
+        <a href="${project.links.demo}" target="_blank" rel="noopener" class="pill-cta pill-cta-accent">
+          <span class="pill-cta-label">Open Live App</span>
+          <span class="pill-cta-circle" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
         </a>` : ""}
     </div>
   `;
@@ -514,100 +667,54 @@ function setupModalHandlers() {
   const closeBtn = document.getElementById("modal-close-btn");
   const modal = document.getElementById("case-study-modal");
 
-  if (closeBtn) {
-    closeBtn.addEventListener("click", closeCaseStudyModal);
-  }
-
+  if (closeBtn) closeBtn.addEventListener("click", closeCaseStudyModal);
   if (modal) {
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeCaseStudyModal();
     });
   }
-
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeCaseStudyModal();
   });
 }
 
-/**
- * Setup Theme Toggle (Light / Dark)
- */
-function setupThemeToggle() {
-  const toggleBtn = document.getElementById("theme-toggle");
-  if (!toggleBtn) return;
+function setupEmailCopy() {
+  const copyBox = document.getElementById("email-copy-box");
+  const emailEl = document.getElementById("contact-email-text");
+  if (!copyBox || !emailEl) return;
 
-  toggleBtn.addEventListener("click", () => {
-    const active = document.documentElement.getAttribute("data-theme");
-    const nextTheme = active === "dark" ? "light" : "dark";
-
-    document.documentElement.setAttribute("data-theme", nextTheme);
-    localStorage.setItem("portfolio-theme", nextTheme);
-    updateThemeIcon(nextTheme);
-
-    // Re-render chart colors to match new theme
-    if (sandboxChart) {
-      const isDark = nextTheme === "dark";
-      const gridColor = isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(0, 0, 0, 0.06)";
-      const textColor = isDark ? "#94a3b8" : "#64748b";
-
-      sandboxChart.options.scales.x.grid.color = gridColor;
-      sandboxChart.options.scales.x.ticks.color = textColor;
-      sandboxChart.options.scales.y.grid.color = gridColor;
-      sandboxChart.options.scales.y.ticks.color = textColor;
-      sandboxChart.data.datasets[0].pointBorderColor = isDark ? "#0f172a" : "#ffffff";
-      sandboxChart.update();
+  copyBox.addEventListener("click", () => {
+    const email = emailEl.textContent.trim();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(email).then(() => {
+        showToast("Email copied to clipboard!");
+      }).catch(() => showToast("Email: " + email));
+    } else {
+      showToast("Email: " + email);
     }
   });
 }
 
-function updateThemeIcon(theme) {
-  const icon = document.getElementById("theme-icon");
-  if (!icon) return;
-  if (theme === "dark") {
-    icon.setAttribute("data-lucide", "sun");
-  } else {
-    icon.setAttribute("data-lucide", "moon");
-  }
-  if (window.lucide) lucide.createIcons();
-}
-
-/**
- * 1-Click Copy Email to Clipboard
- */
-function setupEmailCopy() {
-  const copyBox = document.getElementById("email-copy-box");
-  const emailTextEl = document.getElementById("contact-email-text");
-  if (!copyBox || !emailTextEl) return;
-
-  copyBox.addEventListener("click", () => {
-    const email = emailTextEl.textContent.trim();
-    navigator.clipboard.writeText(email).then(() => {
-      showToast("Email copied to clipboard!");
-    }).catch(() => {
-      // Fallback
-      showToast("Email: " + email);
-    });
-  });
-}
-
-/**
- * Contact Form Mock Submission
- */
 function setupContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById("contact-name").value;
-    showToast(`Thank you ${name}! Message logged.`);
+    const name = document.getElementById("contact-name").value.trim();
+    const senderEmail = document.getElementById("contact-email").value.trim();
+    const msg = document.getElementById("contact-message").value.trim();
+    const targetEmail = portfolioData.profile?.email || "avinashsavana@gmail.com";
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`From: ${name} (${senderEmail})\n\n${msg}`);
+    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+
+    showToast(`Opening email draft for ${name}...`);
     form.reset();
   });
 }
 
-/**
- * Toast Notification Trigger
- */
 function showToast(message) {
   const toast = document.getElementById("toast");
   const msgEl = document.getElementById("toast-message");
@@ -615,37 +722,29 @@ function showToast(message) {
 
   msgEl.textContent = message;
   toast.classList.add("show");
-
-  setTimeout(() => {
-    toast.classList.remove("show");
-  }, 3200);
+  setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
-/**
- * Mobile Navigation Toggle
- */
 function setupMobileNav() {
   const menuBtn = document.getElementById("mobile-menu-btn");
   const navLinks = document.getElementById("nav-links");
   if (!menuBtn || !navLinks) return;
 
   menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+    const active = navLinks.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", String(active));
   });
 
-  // Close when clicking a link
   navLinks.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       navLinks.classList.remove("active");
+      menuBtn.setAttribute("aria-expanded", "false");
     });
   });
 }
 
-/**
- * Utility: HTML Escaper for SQL Code Previews
- */
-function escapeHtml(string) {
-  return String(string)
+function escapeHtml(str) {
+  return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")

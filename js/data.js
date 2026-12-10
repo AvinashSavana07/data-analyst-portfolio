@@ -1,280 +1,311 @@
 /**
- * Portfolio Data Configuration
- * Edit this file to customize your portfolio details, projects, skills, and experience!
+ * Portfolio Data Configuration — Avinash Savana
+ * Single source of truth for profile metadata, real NTPC analytics datasets,
+ * showcase gallery cards, project case studies, skills, and optional credentials.
  */
 
 const portfolioData = {
   profile: {
-    name: "Alex Morgan",
+    brandMark: "Avinash.",
+    name: "Avinash Savana",
+    eyebrow: "Hey, I'm Avinash —",
+    headlineLine1: "Data",
+    headlineLine2: "Analyst",
     role: "Data Analyst & Business Intelligence Specialist",
-    statusBadge: "Available for Full-Time Roles & Internships • Graduating May 2026",
-    university: "University of Washington",
-    degree: "B.S. in Informatics & Data Science (Minor in Economics)",
-    gpa: "3.84 / 4.0",
-    email: "alex.morgan.analytics@example.com",
-    location: "Seattle, WA (Open to Relocation & Remote)",
-    bio: "Final-year Data Science student passionate about turning noisy data into actionable business strategy. Experienced in SQL pipelines, predictive modeling, statistical testing, and executive BI dashboards that drive measurable growth and operational efficiency.",
-    resumeUrl: "#resume", // Link to your actual resume file or Google Drive
+    tagline: "Great analytics should feel effortless.",
+    taglineSub: "From 9-table SQL star schemas to 5-page Power BI suites, I turn noisy operational data into clear executive decisions.",
+    statusBadge: "Open to Full-Time Data Analyst & BI Roles",
+    location: "India • Open to Remote & Relocation",
+    bio: "I'm Avinash Savana, a Data Analyst & BI Specialist focused on transforming raw financial and operational disclosures into reproducible SQL warehouses, statistical insights, and executive dashboards.",
+    email: "avinashsavana@gmail.com",
+    resumeUrl: "#contact", // Drop your resume PDF in assets/ and set e.g. "assets/Avinash_Savana_Resume.pdf"
+    heroImage: "assets/images/hero-centerpiece.jpg",
     socials: {
-      github: "https://github.com",
-      linkedin: "https://linkedin.com",
-      tableau: "https://public.tableau.com",
-      kaggle: "https://kaggle.com"
+      github: "https://github.com/AvinashSavana07",
+      ntpcRepo: "https://github.com/AvinashSavana07/NTPC-Data-Analytics",
+      streamlitApp: "https://ntpc-data-analytics.streamlit.app",
+      linkedin: "", // Add your LinkedIn URL here when ready
+      kaggle: ""    // Add your Kaggle URL here when ready
     }
   },
 
-  metrics: [
-    { value: "150K+", label: "Rows Cleaned & Modeled" },
-    { value: "12+", label: "Interactive Dashboards Built" },
-    { value: "18.4%", label: "Target Metric Optimization" },
-    { value: "4", label: "Industry Certifications" }
+  heroPillars: [
+    { num: "#01", title: "SQL & Star Schema", detail: "CTEs, Window Fns, SQLite" },
+    { num: "#02", title: "Python & Statistical EDA", detail: "Pandas, NumPy, SciPy" },
+    { num: "#03", title: "Power BI & DAX", detail: "28+ Measures, Data Models" },
+    { num: "#04", title: "Streamlit & Excel BI", detail: "Live Apps & Financial Models" }
   ],
 
+  stackStripLabel: "Core Stack & Tools\nI Build With",
+  stackTools: [
+    { name: "Python", icon: "code-2" },
+    { name: "SQLite / SQL", icon: "database" },
+    { name: "Power BI", icon: "bar-chart-3" },
+    { name: "Streamlit", icon: "activity" },
+    { name: "Excel", icon: "table-2" }
+  ],
+
+  editorialAbout: {
+    eyebrow: "Behind the Numbers",
+    title: "Turning Complex Datasets Into Clear Strategy",
+    description: "I specialize in end-to-end analytics pipelines—combining clean ETL engineering, relational data modeling, and stakeholder-ready BI storytelling grounded in verified disclosures.",
+    ctaCaption: "Let's Build Something Insightful Together",
+    ctaLabel: "Get in touch"
+  },
+
+  // 3-card monochrome-to-color visual gallery (matches the signature 3-card showcase strip)
+  showcaseCards: [
+    {
+      id: "ntpc-powerbi-suite",
+      projectId: "ntpc-powerbi-dax",
+      image: "assets/images/pbi_01_executive_overview.png",
+      tag: "Power BI Desktop • 28 DAX Measures",
+      title: "5-Page Executive BI Suite",
+      caption: "87.8 GW fleet & ₹1.87L Cr revenue overview"
+    },
+    {
+      id: "ntpc-pipeline-arch",
+      projectId: "ntpc-sql-warehouse",
+      image: "assets/images/00_project_architecture.png",
+      tag: "Python ETL • 9-Table SQLite Schema",
+      title: "End-to-End Data Architecture",
+      caption: "Raw disclosures to 27 validated SQL queries"
+    },
+    {
+      id: "ntpc-re-transition",
+      projectId: "ntpc-statistical-eda",
+      image: "assets/images/03_renewable_transition.png",
+      tag: "FY2021–FY2026 • Energy Transition",
+      title: "3.16x Renewable Expansion",
+      caption: "Solar capacity 9.2x surge toward 60 GW 2032 goal"
+    }
+  ],
+
+  metrics: [
+    { value: "11 Yrs", label: "Audited Financials Modeled (FY16–FY26)" },
+    { value: "27", label: "Window-Function SQL Queries Authored" },
+    { value: "28", label: "Power BI DAX Measures Engineered" },
+    { value: "39", label: "Official Coal Stations Analyzed (67.4 GW)" }
+  ],
+
+  // Interactive Chart.js Playground powered by real NTPC processed CSV datasets
   interactiveSandbox: {
-    description: "Recruiter Preview: Test dynamic filtering on a real e-commerce cohort simulation dataset.",
+    description: "Interactive Preview: Explore real audited NTPC Limited performance datasets (FY2016–FY2026) modeled in my flagship analytics pipeline.",
     datasets: {
       revenue: {
-        title: "Monthly Recurring Revenue ($K)",
-        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-        values: [42.5, 47.2, 53.8, 51.0, 59.4, 64.2, 68.9, 74.1, 78.5, 83.2, 89.6, 96.4],
-        kpiName: "YoY Growth",
-        kpiValue: "+126.8%",
-        kpiNote: "Sustained upward trend after Q2 cohort expansion",
-        accentColor: "#3b82f6"
+        title: "Consolidated Revenue (₹ '000 Cr)",
+        labels: ["FY16", "FY17", "FY18", "FY19", "FY20", "FY21", "FY22", "FY23", "FY24", "FY25", "FY26"],
+        values: [78.71, 82.08, 88.08, 95.74, 109.46, 111.53, 132.67, 176.21, 178.50, 188.14, 187.38],
+        secondaryLabel: "Net Profit (₹ '000 Cr)",
+        secondaryValues: [10.16, 10.09, 10.06, 11.96, 11.50, 14.29, 15.94, 16.34, 19.70, 21.74, 24.68],
+        unitSuffix: "k Cr",
+        unitPrefix: "₹",
+        kpiName: "11-Yr Expansion",
+        kpiValue: "2.38x (+138%)",
+        kpiNote: "EBITDA margin climbed from 25.92% to 30.79% while Debt/Equity fell to 1.32x",
+        accentColor: "#ff5a14",
+        secondaryColor: "#fbbf24"
       },
-      churn: {
-        title: "Customer Churn Rate (%)",
-        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-        values: [5.8, 5.6, 5.2, 4.9, 4.5, 4.1, 3.8, 3.6, 3.3, 3.1, 2.9, 2.7],
-        kpiName: "Churn Drop",
-        kpiValue: "-53.4%",
-        kpiNote: "Drop correlated with proactive onboarding emails",
-        accentColor: "#ef4444"
+      renewables: {
+        title: "Renewable Capacity (GW)",
+        labels: ["FY21", "FY22", "FY23", "FY24", "FY25", "FY26"],
+        values: [5.08, 5.58, 7.11, 7.25, 10.57, 16.05],
+        secondaryLabel: "Solar Capacity (GW)",
+        secondaryValues: [1.16, 1.66, 3.19, 3.28, 6.21, 10.65],
+        unitSuffix: " GW",
+        unitPrefix: "",
+        kpiName: "RE Scale-Up",
+        kpiValue: "3.16x (18.3% Share)",
+        kpiNote: "Solar surged 9.2x (1.16 GW to 10.65 GW); +52.0% YoY RE generation in FY26",
+        accentColor: "#ff5a14",
+        secondaryColor: "#10b981"
       },
-      cac: {
-        title: "Customer Acquisition Cost ($)",
-        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-        values: [112, 108, 99, 94, 88, 82, 85, 79, 74, 71, 68, 65],
-        kpiName: "Efficiency Gain",
-        kpiValue: "$47 Saved/Acq",
-        kpiNote: "Reallocated spend toward high-converting organic channels",
-        accentColor: "#10b981"
+      plf: {
+        title: "NTPC Coal PLF (%)",
+        labels: ["FY17", "FY18", "FY22", "FY23", "FY24", "FY25", "FY26"],
+        values: [78.59, 77.90, 70.90, 75.90, 77.25, 77.44, 72.04],
+        secondaryLabel: "All-India Coal PLF (%)",
+        secondaryValues: [59.88, 60.70, 58.70, 64.20, 69.49, 69.95, 65.57],
+        unitSuffix: "%",
+        unitPrefix: "",
+        kpiName: "National Benchmark Edge",
+        kpiValue: "+6.5 to +18.7 pp",
+        kpiNote: "NTPC coal fleet consistently outperformed All-India average across every reported year",
+        accentColor: "#ff5a14",
+        secondaryColor: "#94a3b8"
       }
     }
   },
 
+  // Case Studies & Deep-Dive Modules (100% grounded in real verified work)
   projects: [
     {
-      id: "saas-churn-prediction",
-      title: "SaaS Customer Churn Prediction & Retention Engine",
-      category: "predictive",
-      badge: "Machine Learning & Strategy",
-      featured: true,
-      summary: "End-to-end classification system identifying at-risk B2B accounts with 87% recall, saving an estimated $140K in annual recurring revenue.",
-      tools: ["Python", "Pandas", "Scikit-Learn", "XGBoost", "Tableau", "SQL"],
-      impact: "Identified top 3 churn drivers; 18.4% projected churn reduction via targeted onboarding intervention.",
-      links: {
-        github: "https://github.com",
-        demo: "https://public.tableau.com",
-        article: "#"
-      },
-      caseStudy: {
-        problem: "A subscription software provider experienced a gradual increase in monthly customer churn from 3.2% to 5.8% without clear visibility into root causes across tiers.",
-        dataset: "12,500 subscriber accounts over 24 months with 35 behavioral, support ticket, and billing features.",
-        methodology: [
-          "Conducted Exploratory Data Analysis (EDA) uncovering heavy correlation between ticket response latency and early contract cancellation.",
-          "Applied SMOTE to address class imbalance (84% active vs. 16% churned).",
-          "Trained and evaluated Logistic Regression, Random Forest, and XGBoost models; optimized for Recall to minimize false negatives.",
-          "Extracted SHAP (Shapley Additive Explanations) values to translate complex model parameters into actionable sales guidance."
-        ],
-        sqlSnippet: `WITH user_engagement AS (
-  SELECT 
-    user_id,
-    COUNT(session_id) AS total_sessions,
-    AVG(duration_minutes) AS avg_session_duration,
-    MAX(event_timestamp) AS last_active_date
-  FROM raw_events
-  WHERE event_timestamp >= CURRENT_DATE - INTERVAL '90 days'
-  GROUP BY user_id
-)
-SELECT 
-  u.user_id,
-  u.plan_type,
-  e.total_sessions,
-  CASE 
-    WHEN e.last_active_date < CURRENT_DATE - INTERVAL '30 days' THEN 1 
-    ELSE 0 
-  END AS is_at_risk
-FROM subscriptions u
-LEFT JOIN user_engagement e ON u.user_id = e.user_id;`,
-        keyFindings: [
-          "Accounts with > 3 unresolved tickets in the first 45 days had a 4.2x higher likelihood of cancelling.",
-          "Feature importance indicated 'Feature Adoption Velocity' outperformed contract duration as a retention signal.",
-          "Delivered an automated Tableau dashboard alerting customer success managers 30 days prior to contract renewal."
-        ]
-      }
-    },
-    {
-      id: "ecommerce-rfm-segmentation",
-      title: "E-Commerce Customer Lifetime Value & RFM Segmentation",
+      id: "ntpc-capstone",
+      title: "NTPC Power Generation & Business Performance Analytics",
       category: "bi",
-      badge: "Business Intelligence",
+      categories: ["bi", "sql", "eda"],
+      badge: "Flagship End-to-End Capstone",
       featured: true,
-      summary: "Segmented 180,000+ transactional records using Recency, Frequency, Monetary (RFM) modeling, creating automated personalized retention cohorts.",
-      tools: ["PostgreSQL", "Power BI", "Python", "Seaborn", "Excel"],
-      impact: "Discovered that top 8% of customers accounted for 54% of total sales volume; restructured VIP loyalty program.",
+      image: "assets/images/pbi_01_executive_overview.png",
+      summary: "End-to-end analytics pipeline evaluating 11 years of NTPC Limited audited financials (FY16–FY26), 6 years of fuel-wise generation & renewable transition (FY21–FY26), and 39 official coal stations (67.4 GW).",
+      tools: ["Python", "SQLite (Star Schema)", "Power BI + DAX", "Streamlit", "Excel"],
+      impact: "Uncovered 2.38x revenue growth (₹1,87,385 Cr), 3.16x RE capacity surge (16.05 GW), and r = 0.96 generation-revenue correlation.",
       links: {
-        github: "https://github.com",
-        demo: "https://powerbi.microsoft.com",
-        article: "#"
+        github: "https://github.com/AvinashSavana07/NTPC-Data-Analytics",
+        demo: "https://ntpc-data-analytics.streamlit.app",
+        article: "https://github.com/AvinashSavana07/NTPC-Data-Analytics/blob/main/PROJECT_REPORT.md"
       },
       caseStudy: {
-        problem: "Marketing team was broadcasting generic email discount campaigns to all customers, leading to brand fatigue and decreasing ROAS.",
-        dataset: "185,000 purchase logs across 3 years with transaction IDs, customer IDs, basket size, and SKU categories.",
+        problem: "Evaluating how India's largest integrated power utility (~87.8 GW group capacity, ~23% of national electricity) balances thermal reliability and profitability while scaling toward 60 GW of clean energy by 2032.",
+        dataset: "5 authentic public disclosures (NTPC Integrated Annual Report 2025-26, Sustainability Data Trends, Coal Stations Registry, NSE/BSE filings) transformed into 8 clean CSVs and a 9-table SQLite database.",
         methodology: [
-          "Cleaned cancelled orders, outliers, and negative transaction lines using PostgreSQL window functions.",
-          "Assigned quintile scores (1-5) for Recency, Frequency, and Monetary dimensions to construct 11 distinct customer personas (Champions, Loyal, At-Risk, Hibernating).",
-          "Built dynamic DAX measures in Power BI allowing the marketing lead to slide cohort thresholds in real time.",
-          "Forecasted 12-month Customer Lifetime Value (CLV) with gamma-gamma submodel."
+          "Built a 4-stage Python ETL & validation pipeline enforcing physical and accounting checks across MW/MU/BU and ₹ Crore series.",
+          "Modeled a 9-table normalized SQLite star schema (calendar, financials, generation, capacity, renewables, fuel, operational KPIs, 39-plant registry) with 27 analytical SQL queries.",
+          "Engineered a 5-page Power BI Desktop suite (.pbix + PDF) with 28 DAX measures, a 5-page live Streamlit web app, and a 7-tab formula-driven Excel financial workbook."
         ],
-        sqlSnippet: `WITH rfm_base AS (
-  SELECT 
-    customer_id,
-    DATE_PART('day', NOW() - MAX(order_date)) AS recency,
-    COUNT(DISTINCT order_id) AS frequency,
-    SUM(order_total_usd) AS monetary
-  FROM orders
-  WHERE status = 'Completed'
-  GROUP BY customer_id
-)
-SELECT 
-  customer_id,
-  recency,
-  frequency,
-  monetary,
-  NTILE(5) OVER (ORDER BY recency DESC) AS r_score,
-  NTILE(5) OVER (ORDER BY frequency ASC) AS f_score,
-  NTILE(5) OVER (ORDER BY monetary ASC) AS m_score
-FROM rfm_base;`,
+        codeTitle: "// 04. SQL Revenue Realization & Window Growth Query (analysis_queries.sql)",
+        sqlSnippet: `SELECT 
+  g.financial_year,
+  g.total_gross_gen_bu,
+  f.revenue_cr,
+  ROUND(f.revenue_cr / g.total_gross_gen_bu, 2) AS revenue_cr_per_bu,
+  ROUND(
+    (f.revenue_cr - LAG(f.revenue_cr) OVER (ORDER BY f.fy_end_year)) * 100.0
+    / LAG(f.revenue_cr) OVER (ORDER BY f.fy_end_year), 2
+  ) AS revenue_yoy_pct
+FROM power_generation g
+JOIN ntpc_financials f ON g.financial_year = f.financial_year
+ORDER BY g.fy_end_year;`,
         keyFindings: [
-          "Identified 'At-Risk High Rollers' ($2,000+ historical spend, inactive for 90+ days) representing $320K re-engagement opportunity.",
-          "A win-back test campaign targeting this specific segment yielded a 14.2% reactivation rate vs 2.1% baseline.",
-          "Automated the SQL pipeline to run nightly via scheduled chron tasks."
+          "Revenue expanded 2.38x (9.06% 10-year CAGR) while EBITDA margin improved ~487 bps (25.92% to 30.79%) and Debt-to-Equity dropped from 1.69x to 1.32x.",
+          "Renewable capacity tripled (5.08 GW to 16.05 GW, 18.29% share), led by 9.2x Solar expansion (1,155 MW to 10,653 MW) and +52.0% YoY RE generation in FY26.",
+          "Captive coal production quadrupled to 45.8 MMT (FY25), slashing coal imports to 2.3 MMT and cutting trade receivables from 70 to 31 days."
         ]
       }
     },
     {
-      id: "healthcare-er-wait-times",
-      title: "Hospital Emergency Department Triage & Operational Analytics",
+      id: "ntpc-sql-warehouse",
+      title: "9-Table SQLite Star Schema & 27 Analytical Window Queries",
       category: "sql",
-      badge: "Healthcare & Operations",
-      featured: true,
-      summary: "Analyzed 45,000+ patient admissions to identify triage bottlenecks and optimize clinical shift allocation, lowering average wait times.",
-      tools: ["SQL", "dbt", "Looker Studio", "Statistical Testing", "R"],
-      impact: "Reduced median triage-to-physician wait times by 22 minutes during peak weekend evening shifts.",
+      categories: ["sql"],
+      badge: "SQL & Data Modeling",
+      featured: false,
+      image: "assets/images/00_project_architecture.png",
+      summary: "Normalized relational warehouse integrating NTPC financial, generation, fuel security, and station registry tables with CTEs, LAG(), RANK(), and cumulative window analytics.",
+      tools: ["SQLite 3", "SQL", "Python (sqlite3)", "Star Schema", "Data Dictionary"],
+      impact: "Automated 27 executive queries tracking 60 GW 2032 progress, regional coal share (58.6% West+East), and CERC revenue/BU.",
       links: {
-        github: "https://github.com",
-        demo: "#",
+        github: "https://github.com/AvinashSavana07/NTPC-Data-Analytics/tree/main/sql",
+        demo: "https://ntpc-data-analytics.streamlit.app",
         article: "#"
       },
       caseStudy: {
-        problem: "Urban hospital emergency department experienced patient diversion incidents due to overcrowding and extended check-in-to-bed wait times.",
-        dataset: "De-identified patient arrival logs, acuity triage levels (ESI 1-5), lab turnaround times, and bed occupancy logs.",
+        problem: "Disparate annual reports, sustainability PDFs, and station tables lacked a single relational source of truth linking physical generation metrics (BU/MW) to financial outcomes (₹ Cr).",
+        dataset: "9 relational tables anchored on `calendar` (FY2016–FY2026) and `plant_details` (39 official coal power stations totaling 67,364 MW).",
         methodology: [
-          "Developed transformed dimensional models in dbt (fact_admissions, dim_staff, dim_acuity).",
-          "Performed two-sample Welch's t-test comparing wait times before and after physician shift schedule adjustments.",
-          "Built interactive heatmaps mapping patient influx density against nursing ratios by hour of week."
+          "Designed explicit foreign-key schemas (`schema.sql`) and automated ingestion (`database_setup.py`) into `ntpc_analytics.db`.",
+          "Labeled every table row with `data_type` provenance (`Actual Reported` vs. `Illustrative Sample`) to guarantee auditability.",
+          "Authored 27 analytical SQL queries covering YoY window growth (`LAG`), cumulative totals, DENSE_RANK station sizing, and workforce productivity."
         ],
+        codeTitle: "// 04. Coal Fleet Regional Concentration & Target Gap Query",
         sqlSnippet: `SELECT 
-  EXTRACT(DOW FROM arrival_time) AS day_of_week,
-  EXTRACT(HOUR FROM arrival_time) AS arrival_hour,
-  acuity_level,
-  COUNT(*) AS total_patients,
-  PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY wait_minutes) AS median_wait,
-  PERCENTILE_CONT(0.90) WITHIN GROUP (ORDER BY wait_minutes) AS p90_wait
-FROM ed_encounters
-GROUP BY 1, 2, 3
-ORDER BY total_patients DESC;`,
+  region,
+  COUNT(*) AS station_count,
+  SUM(commissioned_capacity_mw) AS total_mw,
+  ROUND(
+    SUM(commissioned_capacity_mw) * 100.0 /
+    (SELECT SUM(commissioned_capacity_mw) FROM plant_details), 2
+  ) AS regional_share_pct
+FROM plant_details
+GROUP BY region
+ORDER BY total_mw DESC;`,
         keyFindings: [
-          "Bottlenecks were predominantly driven by lab result turnarounds between 7 PM and 11 PM rather than doctor availability.",
-          "Implementing a fast-track queue for ESI-4 (non-urgent) cases cleared 31% of the waiting room load.",
-          "Published an operational Looker dashboard reviewed by department chairs during weekly throughput standups."
+          "Western (20,574 MW) and Eastern (18,920 MW) pithead regions account for 58.6% of NTPC's 67,364 MW coal fleet.",
+          "Top 3 pithead super-thermal hubs—Vindhyachal (4,760 MW), Barh (3,300 MW), and Rihand (3,000 MW)—anchor low-cost baseload supply.",
+          "Tracking the 60 GW 2032 target reveals 26.75% completion (16.05 GW) with a ~7.3 GW/year build requirement ahead."
         ]
       }
     },
     {
-      id: "ab-test-checkout-funnel",
-      title: "FinTech Checkout Funnel A/B Test & Conversion Analysis",
-      category: "testing",
-      badge: "Hypothesis Testing & Experimentation",
+      id: "ntpc-powerbi-dax",
+      title: "5-Page Power BI Executive Dashboard & 28-Measure DAX Model",
+      category: "bi",
+      categories: ["bi"],
+      badge: "Business Intelligence & DAX",
       featured: false,
-      summary: "Designed and evaluated a 14-day randomized controlled trial on one-click checkout, achieving statistical significance with 99% confidence.",
-      tools: ["Python", "SciPy", "Statsmodels", "A/B Testing", "Mixpanel"],
-      impact: "Validated +4.3% lift in checkout conversion (p-value = 0.0031); contributed to company-wide product rollout.",
+      image: "assets/images/pbi_03_financial_performance.png",
+      summary: "Executive Power BI Desktop report (.pbix + 5-page PDF) built on a custom JSON theme and 28 DAX measures spanning Executive Overview, Generation, Financials, Renewables, and Plant Fleet.",
+      tools: ["Power BI", "DAX", "Star Schema", "JSON Theme", "Excel Model"],
+      impact: "Unified 5 decision views with dynamic YoY growth, CUF, auxiliary consumption (6.85%), and 60 GW gauge tracking.",
       links: {
-        github: "https://github.com",
-        demo: "#",
+        github: "https://github.com/AvinashSavana07/NTPC-Data-Analytics/tree/main/powerbi",
+        demo: "https://ntpc-data-analytics.streamlit.app",
         article: "#"
       },
       caseStudy: {
-        problem: "FinTech application suffered a 38% drop-off rate between credit card review and final purchase confirmation.",
-        dataset: "42,000 randomized user sessions split 50/50 between Control (multi-step modal) and Variant (streamlined sticky pay sheet).",
+        problem: "Leadership teams and recruiters needed an interactive drilldown across financial margins, thermal PLF benchmarks, and clean-energy targets without digging through raw tables.",
+        dataset: "Connected Power BI star schema backed by the 8 processed NTPC datasets and custom `NTPC_Theme.json` visual palette.",
         methodology: [
-          "Formulated null hypothesis (H0: Variant Conversion = Control Conversion) and set alpha = 0.05, statistical power = 0.80.",
-          "Verified Sample Ratio Mismatch (SRM) with Chi-Square test (p = 0.74, no bias detected).",
-          "Calculated two-proportion Z-test and bootstrapped 95% confidence intervals on Average Order Value (AOV)."
+          "Authored 28 reusable DAX measures (`DAX_Measures.md`) using `DIVIDE`, `CALCULATE`, `FILTER(ALLSELECTED(calendar))`, and `LASTNONBLANK`.",
+          "Built 5 cohesive report pages: Executive Overview, Power Generation Analytics, Financial Performance, Renewable Energy, and Plant Performance.",
+          "Paired the `.pbix` report with a static 5-page PDF export and a 7-tab formula-driven Excel workbook (`NTPC_Analytics.xlsx`)."
         ],
-        sqlSnippet: `SELECT 
-  variant_group,
-  COUNT(DISTINCT session_id) AS total_visitors,
-  COUNT(DISTINCT CASE WHEN completed_order = 1 THEN session_id END) AS converters,
-  ROUND(COUNT(DISTINCT CASE WHEN completed_order = 1 THEN session_id END)::numeric / COUNT(DISTINCT session_id), 4) AS conversion_rate
-FROM experiment_sessions
-GROUP BY variant_group;`,
+        codeTitle: "// 04. Power BI DAX Time-Intelligence & Target Measures",
+        sqlSnippet: `Revenue YoY Growth % =
+VAR CurrentRev = [Total Revenue (Cr)]
+VAR PrevRev =
+    CALCULATE(
+        [Total Revenue (Cr)],
+        FILTER(ALL(calendar), calendar[fy_end_year] = MAX(calendar[fy_end_year]) - 1)
+    )
+RETURN DIVIDE(CurrentRev - PrevRev, PrevRev, BLANK())
+
+Progress to 60 GW Target % =
+DIVIDE([Renewable Capacity (MW)], 60000, 0)`,
         keyFindings: [
-          "Variant conversion rate reached 14.8% vs. Control at 10.5% (Absolute lift: +4.3%, Relative lift: +40.9%).",
-          "Mobile users experienced the highest relative lift (+52%) due to reduced keyboard switching.",
-          "AOV remained statistically neutral ($48.20 vs. $47.90), proving conversion gains did not compromise basket size."
+          "Delivered single-click fiscal year slicing across consolidated EBITDA margins (30.79%), ROE (12.15%), and auxiliary consumption (6.85%).",
+          "Highlighted 2026's record +9,178 MW (+11.68% YoY) capacity addition led by 5,488 MW of renewables.",
+          "Paired desktop BI with a live deployed 5-page Streamlit & Plotly web app for zero-friction browser inspection."
         ]
       }
     },
     {
-      id: "supply-chain-delay-forecast",
-      title: "Supply Chain Transit Delay Predictive Analytics",
-      category: "predictive",
-      badge: "Time-Series & Logistics",
+      id: "ntpc-statistical-eda",
+      title: "11-Year Financial Correlation & Energy Transition EDA",
+      category: "eda",
+      categories: ["eda"],
+      badge: "Python EDA & Statistical Analysis",
       featured: false,
-      summary: "Forecasting freight delivery delays across 14 distribution corridors using historical shipment GPS logs and meteorological data.",
-      tools: ["Python", "XGBoost", "Folium", "Pandas", "GeoPandas"],
-      impact: "Achieved 0.86 ROC-AUC; permitted proactive carrier re-routing preventing an estimated 800+ late dock arrivals.",
+      image: "assets/images/01_financial_trends.png",
+      summary: "4-notebook Python statistical investigation quantifying generation-to-revenue coupling (Pearson r = 0.96, p < 0.005), CERC tariff realization, and post-COVID operational recovery.",
+      tools: ["Python", "Pandas", "SciPy", "Matplotlib", "Seaborn", "Plotly"],
+      impact: "Proved r = 0.96 correlation between generation & revenue and quantified ₹433.6 Cr/BU realization (+22% vs FY21).",
       links: {
-        github: "https://github.com",
-        demo: "#",
+        github: "https://github.com/AvinashSavana07/NTPC-Data-Analytics/tree/main/notebooks",
+        demo: "https://ntpc-data-analytics.streamlit.app",
         article: "#"
       },
       caseStudy: {
-        problem: "Logistics dispatchers lacked early warnings for interstate freight delays caused by seasonal storms and interstate congestion.",
-        dataset: "32,000 interstate logistics runs, enriched with NOAA weather alerts and route elevation profiles.",
+        problem: "Validating whether NTPC's multi-year revenue expansion was driven primarily by regulated capacity & generation scaling or temporary fuel cost pass-through shocks.",
+        dataset: "4 executed Jupyter notebooks (`01_Data_Collection` through `04_Business_Insights`) across FY2016–FY2026 financial and generation series.",
         methodology: [
-          "Engineered geospatial distance and rolling weather severity index features.",
-          "Trained LightGBM and Random Forest regressors to predict delay in minutes.",
-          "Built interactive Folium map visualizing high-risk corridors in real-time."
+          "Performed hypothesis testing & Pearson correlation (`SciPy`) between Gross Generation (BU) and Consolidated Revenue (₹ Cr).",
+          "Decomposed capacity utilization (PLF/PAF), solar vs. wind Capacity Utilization Factors (CUF), and coal import displacement.",
+          "Evaluated Pre-COVID (FY16–FY21) vs. Post-COVID (FY22–FY26) margin resilience and capital efficiency."
         ],
-        sqlSnippet: `SELECT 
-  carrier_id,
-  origin_hub,
-  dest_hub,
-  AVG(actual_transit_hours - scheduled_transit_hours) AS avg_delay_hours,
-  COUNT(*) AS total_shipments
-FROM shipments
-WHERE ship_date >= CURRENT_DATE - INTERVAL '180 days'
-GROUP BY 1, 2, 3
-HAVING COUNT(*) > 50
-ORDER BY avg_delay_hours DESC;`,
+        codeTitle: "// 04. Python Statistical Coupling & Realization Check",
+        sqlSnippet: `from scipy.stats import pearsonr
+
+r_val, p_val = pearsonr(
+    merged_df["total_gross_gen_bu"],
+    merged_df["revenue_cr"]
+)
+# Output: r = 0.96, p < 0.005
+# Revenue Realization: ₹355.1 Cr/BU (FY21) -> ₹433.6 Cr/BU (FY26)`,
         keyFindings: [
-          "Severe precipitation accounted for 42% of multi-hour delays along Midwest corridors.",
-          "Carrier performance variance was more pronounced in refrigerated vs. dry freight lines.",
-          "Dispatchers using the predictive scorecard cut carrier penalty fees by 15%."
+          "Confirmed strong positive linear coupling (r = 0.96, p < 0.005) consistent with CERC cost-plus tariff pass-through.",
+          "Identified FY2023 (+32.82% YoY) as peak revenue expansion and FY2026 (+51.94% RE capacity) as peak clean-energy inflection.",
+          "Quantified working-capital turnaround: trade receivables dropped more than 50% from 70 days (FY20) to 31 days (FY25)."
         ]
       }
     }
@@ -282,93 +313,30 @@ ORDER BY avg_delay_hours DESC;`,
 
   skills: {
     languages: [
-      { name: "SQL (PostgreSQL, BigQuery, MySQL)", level: "Advanced (CTEs, Window Fns, Stored Procs)" },
-      { name: "Python", level: "Pandas, NumPy, Scikit-Learn, SciPy, Statsmodels" },
-      { name: "R", level: "ggplot2, dplyr, tidyverse, hypothesis testing" }
+      { name: "SQL (SQLite, PostgreSQL)", level: "Star Schemas, CTEs, Window Functions (LAG, RANK), Joins" },
+      { name: "Python", level: "Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly" },
+      { name: "DAX", level: "Time-Intelligence, CALCULATE, Filter Context, KPI Ratios" }
     ],
     biTools: [
-      { name: "Tableau", level: "LOD Expressions, Interactive Dashboards, Parameters" },
-      { name: "Power BI", level: "DAX Measures, Data Modeling (Star Schema), Power Query" },
-      { name: "Looker Studio", level: "Calculated fields, blended data sources" },
-      { name: "Excel & Sheets", level: "VBA, XLOOKUP, Index-Match, Pivot Tables, Solver" }
+      { name: "Power BI Desktop", level: "Multi-Page Reports (.pbix), Star Schema Modeling, Custom Themes" },
+      { name: "Streamlit", level: "Interactive Multi-Page Web Dashboards & Plotly Visuals" },
+      { name: "Microsoft Excel", level: "openpyxl Automation, Multi-Tab Financial Models, Native Charts" }
     ],
     methodologies: [
-      { name: "A/B Testing & Hypothesis Testing", level: "Z-tests, T-tests, Sample Ratio Mismatch (SRM), Power" },
-      { name: "Predictive Analytics", level: "Logistic Regression, Decision Trees, XGBoost, Clustering" },
-      { name: "Cohort & Funnel Analysis", level: "Retention curves, Churn modeling, User drop-off" },
-      { name: "Data Storytelling & Executive Briefs", level: "Translating statistical output into business ROI" }
+      { name: "Statistical EDA & Correlation", level: "Pearson r, Hypothesis Testing, Benchmark Spread Analysis" },
+      { name: "Financial & Operational KPIs", level: "EBITDA Margin, ROE, Debt/Equity, PLF/PAF, CUF, Working Capital" },
+      { name: "Executive Data Storytelling", level: "PDF Analytical Briefs, Stakeholder Decks, Decision Frameworks" }
     ],
     engineering: [
-      { name: "Git & GitHub", level: "Version control, branching, open-source portfolio" },
-      { name: "dbt (data build tool)", level: "Transformations, data testing, lineage documentation" },
-      { name: "Databases & Warehousing", level: "Schema design, Star/Snowflake schemas, Normalization" },
-      { name: "Jupyter & VS Code", level: "Reproducible research, markdown notebooks" }
+      { name: "Relational Warehousing", level: "Normalized Schemas, Data Dictionaries, Provenance Tagging" },
+      { name: "ETL & Data Auditing", level: "Unit Standardization, Missing Value Checks, Cross-Source Validation" },
+      { name: "Git, GitHub & Jupyter", level: "Reproducible Notebooks, Version Control, Cloud Deployment" }
     ]
   },
 
-  education: [
-    {
-      institution: "University of Washington",
-      degree: "Bachelor of Science in Informatics (Data Science Concentration)",
-      minor: "Minor in Economics",
-      period: "Sep 2022 - Expected May 2026",
-      gpa: "3.84 / 4.0 (Dean's List)",
-      coursework: [
-        "Database Design & Relational Modeling",
-        "Applied Machine Learning",
-        "Statistical Inference & Probability",
-        "Data Structures & Algorithms",
-        "Information Visualization & Storytelling",
-        "Econometrics & Managerial Economics"
-      ]
-    }
-  ],
-
-  experience: [
-    {
-      role: "Data Analyst Intern",
-      company: "Nordic Retail Solutions",
-      location: "Seattle, WA",
-      period: "Jun 2025 - Sep 2025",
-      bullets: [
-        "Constructed automated SQL queries scanning 1.2M daily POS logs, reducing reporting latency from 4 hours to 15 minutes.",
-        "Engineered 5 cross-functional Power BI dashboards used by regional inventory managers to monitor stockout risks.",
-        "Collaborated with senior data scientists to validate customer propensity models, boosting promotion email CTR by 12%."
-      ]
-    },
-    {
-      role: "Undergraduate Research Assistant (Analytics)",
-      company: "UW Center for Urban Informatics",
-      location: "Seattle, WA",
-      period: "Oct 2024 - Jun 2025",
-      bullets: [
-        "Wrote automated Python scrapers collecting open municipal transportation data across 35 Puget Sound census tracts.",
-        "Conducted multivariate regression analyses evaluating public transit route accessibility vs. household economic outcomes."
-      ]
-    }
-  ],
-
-  certifications: [
-    {
-      name: "Google Data Analytics Professional Certificate",
-      issuer: "Coursera / Google",
-      date: "2024",
-      skills: "Spreadsheets, SQL, Tableau, R Programming, Data Cleaning",
-      credentialUrl: "https://coursera.org"
-    },
-    {
-      name: "Microsoft Certified: Power BI Data Analyst Associate (PL-300)",
-      issuer: "Microsoft",
-      date: "2025",
-      skills: "DAX, Star Schema Modeling, Power Query, Governance",
-      credentialUrl: "https://learn.microsoft.com"
-    },
-    {
-      name: "SQL for Data Science Nanodegree",
-      issuer: "Udacity",
-      date: "2024",
-      skills: "Window Functions, Query Optimization, Subqueries, ERDs",
-      credentialUrl: "#"
-    }
-  ]
+  // Optional sections: populate these arrays with your real degree, internships, or certifications
+  // and they will render automatically in the Background & Credentials section.
+  experience: [],
+  education: [],
+  certifications: []
 };
