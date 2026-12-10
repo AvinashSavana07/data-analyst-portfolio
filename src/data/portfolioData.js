@@ -16,7 +16,7 @@ export const portfolioData = {
     location: 'Tirupati, Andhra Pradesh, India',
     email: 'avinashsavana@gmail.com',
     avatarPath: '/avatar.png',
-    resumePath: '/resume.pdf',
+    resumePath: '/Resume.pdf',
     socials: {
       github: 'https://github.com/AvinashSavana07',
       linkedin: 'https://www.linkedin.com/in/avinash-savana',
