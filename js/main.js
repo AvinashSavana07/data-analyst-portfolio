@@ -103,6 +103,13 @@ function renderProfile() {
         </a>
       `);
     }
+    if (profile.socials.linkedin) {
+      links.push(`
+        <a href="${profile.socials.linkedin}" target="_blank" rel="noopener" class="hero-chip-link">
+          <i data-lucide="linkedin"></i> LinkedIn
+        </a>
+      `);
+    }
     if (profile.resumeUrl && profile.resumeUrl !== "#contact") {
       links.push(`
         <a href="${profile.resumeUrl}" target="_blank" rel="noopener" class="hero-chip-link">
@@ -333,54 +340,72 @@ function renderSkills() {
 }
 
 /**
- * Render Optional Experience, Education & Certifications (only if populated)
+ * Render Experience, Education & Certifications (when populated)
  */
 function renderOptionalCredentials() {
   const exp = portfolioData.experience || [];
   const edu = portfolioData.education || [];
   const certs = portfolioData.certifications || [];
 
-  const timelineSection = document.getElementById("experience");
-  if (timelineSection && (exp.length > 0 || edu.length > 0)) {
-    timelineSection.hidden = false;
-    const expList = document.getElementById("experience-list");
-    const eduList = document.getElementById("education-list");
+  const section = document.getElementById("credentials");
+  if (!section || (exp.length === 0 && edu.length === 0 && certs.length === 0)) return;
+  section.hidden = false;
 
-    if (expList) {
-      expList.innerHTML = exp.map(item => `
-        <div class="timeline-item">
-          <h4 class="timeline-role">${escapeHtml(item.role)}</h4>
-          <div class="timeline-company">${escapeHtml(item.company)} • ${escapeHtml(item.location)}</div>
-          <div class="timeline-meta">${escapeHtml(item.period)}</div>
-          <ul class="timeline-bullets">${(item.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
-        </div>
-      `).join("");
-    }
-
-    if (eduList) {
-      eduList.innerHTML = edu.map(item => `
-        <div class="timeline-item">
-          <h4 class="timeline-role">${escapeHtml(item.degree)}</h4>
-          <div class="timeline-company">${escapeHtml(item.institution)}</div>
-          <div class="timeline-meta">${escapeHtml(item.period)}${item.gpa ? ` • GPA: ${escapeHtml(item.gpa)}` : ""}</div>
-        </div>
-      `).join("");
-    }
+  const expBlock = document.getElementById("experience-block");
+  const expList = document.getElementById("experience-list");
+  if (expBlock && expList && exp.length > 0) {
+    expBlock.hidden = false;
+    expList.innerHTML = exp.map(item => `
+      <div class="timeline-item">
+        <h4 class="timeline-role">${escapeHtml(item.role)}</h4>
+        <div class="timeline-company">${escapeHtml(item.company)} • ${escapeHtml(item.location)}</div>
+        <div class="timeline-meta">${escapeHtml(item.period)}</div>
+        <ul class="timeline-bullets">${(item.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+      </div>
+    `).join("");
   }
 
-  const certSection = document.getElementById("certifications");
-  if (certSection && certs.length > 0) {
-    certSection.hidden = false;
-    const certGrid = document.getElementById("cert-grid");
-    if (certGrid) {
-      certGrid.innerHTML = certs.map(c => `
-        <div class="cert-card">
-          <div class="showcase-tag">${escapeHtml(c.issuer)} • ${escapeHtml(c.date)}</div>
-          <h4 class="project-title" style="font-size: 1.05rem;">${escapeHtml(c.name)}</h4>
-          <p class="skill-item-detail">${escapeHtml(c.skills)}</p>
+  const eduBlock = document.getElementById("education-block");
+  const eduList = document.getElementById("education-list");
+  if (eduBlock && eduList && edu.length > 0) {
+    eduBlock.hidden = false;
+    eduList.innerHTML = edu.map(item => `
+      <div class="education-feature-card">
+        <div>
+          <div class="edu-degree-badge"><i data-lucide="graduation-cap"></i> Education • ${escapeHtml(item.period)}</div>
+          <h3 class="edu-title">${escapeHtml(item.degree)}</h3>
+          <p class="edu-meta">${escapeHtml(item.institution)}${item.location ? ` · ${escapeHtml(item.location)}` : ""}</p>
         </div>
-      `).join("");
-    }
+        <div class="edu-right">
+          ${(item.academics && item.academics.length) ? `
+            <div class="edu-scores">
+              ${item.academics.map(score => `<span class="edu-score-pill">${escapeHtml(score)}</span>`).join("")}
+            </div>
+          ` : ""}
+          ${(item.focus && item.focus.length) ? `
+            <div class="edu-focus-chips">
+              ${item.focus.map(tag => `<span class="badge-tag">${escapeHtml(tag)}</span>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  const certBlock = document.getElementById("certifications-block");
+  const certGrid = document.getElementById("cert-grid");
+  if (certBlock && certGrid && certs.length > 0) {
+    certBlock.hidden = false;
+    certGrid.innerHTML = certs.map(c => `
+      <article class="cert-card">
+        <div class="cert-top">
+          <span class="cert-track">${escapeHtml(c.track || c.issuer)}</span>
+          <span class="cert-date">${escapeHtml(c.date)}</span>
+        </div>
+        <h4 class="cert-name">${escapeHtml(c.name)}</h4>
+        <p class="skill-item-detail">${escapeHtml(c.skills)}</p>
+      </article>
+    `).join("");
   }
 }
 

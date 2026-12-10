@@ -1,7 +1,7 @@
 /**
  * Portfolio Data Configuration — Avinash Savana
- * Single source of truth for profile metadata, real NTPC analytics datasets,
- * showcase gallery cards, project case studies, skills, and optional credentials.
+ * Synced with Resume: Education (Mohan Babu University), LinkedIn Learning
+ * Certifications (Sep 2026), Technical Skills, and NTPC Capstone Analytics.
  */
 
 const portfolioData = {
@@ -11,29 +11,29 @@ const portfolioData = {
     eyebrow: "Hey, I'm Avinash —",
     headlineLine1: "Data",
     headlineLine2: "Analyst",
-    role: "Data Analyst & Business Intelligence Specialist",
+    role: "Data Analyst",
     tagline: "Great analytics should feel effortless.",
-    taglineSub: "From 9-table SQL star schemas to 5-page Power BI suites, I turn noisy operational data into clear executive decisions.",
-    statusBadge: "Open to Full-Time Data Analyst & BI Roles",
-    location: "India • Open to Remote & Relocation",
-    bio: "I'm Avinash Savana, a Data Analyst & BI Specialist focused on transforming raw financial and operational disclosures into reproducible SQL warehouses, statistical insights, and executive dashboards.",
+    taglineSub: "Final-year B.Tech CSE (Data Science) student turning complex filings into SQL star schemas, Power BI dashboards, and executive insights.",
+    statusBadge: "B.Tech CSE (Data Science) • 8.23 CGPA • Open to Data Analyst Roles",
+    location: "Tirupati, Andhra Pradesh • Open to Remote & Relocation",
+    bio: "Final-year B.Tech CSE (Data Science) student (8.23 CGPA) at Mohan Babu University with hands-on skills in Python, SQL, Power BI, Excel, and statistical analysis. Experienced in building end-to-end analytics pipelines—from data cleaning and SQL star-schema modeling to interactive dashboards and executive reporting—seeking an entry-level Data Analyst role.",
     email: "avinashsavana@gmail.com",
-    resumeUrl: "#contact", // Drop your resume PDF in assets/ and set e.g. "assets/Avinash_Savana_Resume.pdf"
+    resumeUrl: "#contact", // Optional: drop PDF in assets/ and set "assets/Avinash_Savana_Resume.pdf"
     heroImage: "assets/images/hero-centerpiece.jpg",
     socials: {
       github: "https://github.com/AvinashSavana07",
       ntpcRepo: "https://github.com/AvinashSavana07/NTPC-Data-Analytics",
       streamlitApp: "https://ntpc-data-analytics.streamlit.app",
-      linkedin: "", // Add your LinkedIn URL here when ready
-      kaggle: ""    // Add your Kaggle URL here when ready
+      linkedin: "https://www.linkedin.com/in/avinash-savana",
+      kaggle: ""
     }
   },
 
   heroPillars: [
-    { num: "#01", title: "SQL & Star Schema", detail: "CTEs, Window Fns, SQLite" },
-    { num: "#02", title: "Python & Statistical EDA", detail: "Pandas, NumPy, SciPy" },
-    { num: "#03", title: "Power BI & DAX", detail: "28+ Measures, Data Models" },
-    { num: "#04", title: "Streamlit & Excel BI", detail: "Live Apps & Financial Models" }
+    { num: "#01", title: "SQL Data Warehousing", detail: "SQLite, CTEs, Window Functions" },
+    { num: "#02", title: "Python ETL & EDA", detail: "Pandas, NumPy, Statistical Analysis" },
+    { num: "#03", title: "Power BI & Tableau", detail: "DAX Measures, Star Schemas" },
+    { num: "#04", title: "Excel & Executive BI", detail: "Streamlit, Plotly, Storytelling" }
   ],
 
   stackStripLabel: "Core Stack & Tools\nI Build With",
@@ -41,19 +41,20 @@ const portfolioData = {
     { name: "Python", icon: "code-2" },
     { name: "SQLite / SQL", icon: "database" },
     { name: "Power BI", icon: "bar-chart-3" },
+    { name: "Tableau", icon: "layout-grid" },
     { name: "Streamlit", icon: "activity" },
     { name: "Excel", icon: "table-2" }
   ],
 
   editorialAbout: {
     eyebrow: "Behind the Numbers",
-    title: "Turning Complex Datasets Into Clear Strategy",
-    description: "I specialize in end-to-end analytics pipelines—combining clean ETL engineering, relational data modeling, and stakeholder-ready BI storytelling grounded in verified disclosures.",
-    ctaCaption: "Let's Build Something Insightful Together",
+    title: "Turning Raw Filings Into Decision-Ready Strategy",
+    description: "Final-year B.Tech CSE (Data Science) student (8.23 CGPA) at Mohan Babu University with hands-on experience building end-to-end analytics pipelines—from data cleaning and SQL star-schema modeling to interactive Power BI, Tableau, and Streamlit dashboards.",
+    ctaCaption: "Tirupati, Andhra Pradesh • Seeking Entry-Level Data Analyst Roles",
     ctaLabel: "Get in touch"
   },
 
-  // 3-card monochrome-to-color visual gallery (matches the signature 3-card showcase strip)
+  // 3-card monochrome-to-color visual gallery
   showcaseCards: [
     {
       id: "ntpc-powerbi-suite",
@@ -61,7 +62,7 @@ const portfolioData = {
       image: "assets/images/pbi_01_executive_overview.png",
       tag: "Power BI Desktop • 28 DAX Measures",
       title: "5-Page Executive BI Suite",
-      caption: "87.8 GW fleet & ₹1.87L Cr revenue overview"
+      caption: "87.8 GW fleet & 26.75% of 60 GW RE target tracked"
     },
     {
       id: "ntpc-pipeline-arch",
@@ -69,7 +70,7 @@ const portfolioData = {
       image: "assets/images/00_project_architecture.png",
       tag: "Python ETL • 9-Table SQLite Schema",
       title: "End-to-End Data Architecture",
-      caption: "Raw disclosures to 27 validated SQL queries"
+      caption: "11 fiscal years (FY16–FY26) & 27 analytical SQL queries"
     },
     {
       id: "ntpc-re-transition",
@@ -77,15 +78,15 @@ const portfolioData = {
       image: "assets/images/03_renewable_transition.png",
       tag: "FY2021–FY2026 • Energy Transition",
       title: "3.16x Renewable Expansion",
-      caption: "Solar capacity 9.2x surge toward 60 GW 2032 goal"
+      caption: "9.2x Solar surge, CUF trends & +52% YoY RE generation"
     }
   ],
 
   metrics: [
-    { value: "11 Yrs", label: "Audited Financials Modeled (FY16–FY26)" },
-    { value: "27", label: "Window-Function SQL Queries Authored" },
+    { value: "11 Yrs", label: "Audited NTPC Filings Consolidated (FY16–FY26)" },
+    { value: "27", label: "SQL Queries with CTEs & Window Functions" },
     { value: "28", label: "Power BI DAX Measures Engineered" },
-    { value: "39", label: "Official Coal Stations Analyzed (67.4 GW)" }
+    { value: "8.23", label: "B.Tech CSE (Data Science) CGPA / 10" }
   ],
 
   // Interactive Chart.js Playground powered by real NTPC processed CSV datasets
@@ -114,9 +115,9 @@ const portfolioData = {
         secondaryValues: [1.16, 1.66, 3.19, 3.28, 6.21, 10.65],
         unitSuffix: " GW",
         unitPrefix: "",
-        kpiName: "RE Scale-Up",
-        kpiValue: "3.16x (18.3% Share)",
-        kpiNote: "Solar surged 9.2x (1.16 GW to 10.65 GW); +52.0% YoY RE generation in FY26",
+        kpiName: "60 GW Goal Progress",
+        kpiValue: "26.75% (16.05 GW)",
+        kpiNote: "3.16x RE surge & 9.2x Solar expansion (1.16 GW to 10.65 GW) by FY26",
         accentColor: "#ff5a14",
         secondaryColor: "#10b981"
       },
@@ -137,31 +138,32 @@ const portfolioData = {
     }
   },
 
-  // Case Studies & Deep-Dive Modules (100% grounded in real verified work)
+  // Featured Project & Analytical Deep-Dives
   projects: [
     {
       id: "ntpc-capstone",
-      title: "NTPC Power Generation & Business Performance Analytics",
+      title: "NTPC Power & Financial Performance Analytics (FY2016–FY2026)",
       category: "bi",
       categories: ["bi", "sql", "eda"],
-      badge: "Flagship End-to-End Capstone",
+      badge: "Featured Capstone Project",
       featured: true,
       image: "assets/images/pbi_01_executive_overview.png",
-      summary: "End-to-end analytics pipeline evaluating 11 years of NTPC Limited audited financials (FY16–FY26), 6 years of fuel-wise generation & renewable transition (FY21–FY26), and 39 official coal stations (67.4 GW).",
-      tools: ["Python", "SQLite (Star Schema)", "Power BI + DAX", "Streamlit", "Excel"],
-      impact: "Uncovered 2.38x revenue growth (₹1,87,385 Cr), 3.16x RE capacity surge (16.05 GW), and r = 0.96 generation-revenue correlation.",
+      summary: "Consolidated 11 fiscal years (FY2016–FY2026) of verified NTPC operational, financial, sustainability, and 39-station coal registry filings with data-provenance governance across Python, SQLite, Power BI, Excel, and Streamlit.",
+      tools: ["Python (Pandas, NumPy)", "SQLite & SQL", "Power BI (DAX)", "Microsoft Excel", "Streamlit", "Plotly"],
+      impact: "2.38x revenue growth (₹1,87,385 Cr), 26.75% of 60 GW RE target tracked across 28 DAX measures & 27 SQL queries.",
       links: {
         github: "https://github.com/AvinashSavana07/NTPC-Data-Analytics",
         demo: "https://ntpc-data-analytics.streamlit.app",
         article: "https://github.com/AvinashSavana07/NTPC-Data-Analytics/blob/main/PROJECT_REPORT.md"
       },
       caseStudy: {
-        problem: "Evaluating how India's largest integrated power utility (~87.8 GW group capacity, ~23% of national electricity) balances thermal reliability and profitability while scaling toward 60 GW of clean energy by 2032.",
-        dataset: "5 authentic public disclosures (NTPC Integrated Annual Report 2025-26, Sustainability Data Trends, Coal Stations Registry, NSE/BSE filings) transformed into 8 clean CSVs and a 9-table SQLite database.",
+        problem: "Evaluating how India's largest integrated power utility (~87.8 GW group capacity, ~23% of national electricity) balances thermal reliability and profitability while scaling toward 60 GW of renewable energy by 2032.",
+        dataset: "11 fiscal years (FY2016–FY2026) of verified NTPC operational, financial, sustainability, and 39-station coal registry filings with explicit data-provenance governance.",
         methodology: [
-          "Built a 4-stage Python ETL & validation pipeline enforcing physical and accounting checks across MW/MU/BU and ₹ Crore series.",
-          "Modeled a 9-table normalized SQLite star schema (calendar, financials, generation, capacity, renewables, fuel, operational KPIs, 39-plant registry) with 27 analytical SQL queries.",
-          "Engineered a 5-page Power BI Desktop suite (.pbix + PDF) with 28 DAX measures, a 5-page live Streamlit web app, and a 7-tab formula-driven Excel financial workbook."
+          "Python ETL & EDA: Engineered a 4-notebook Pandas/NumPy workflow to audit schemas, standardize units (MW, MU, BU, ₹ Cr), and compute YoY growth, margins, and Capacity Utilization Factor (CUF).",
+          "SQL Data Warehouse: Designed a 9-table SQLite star schema with calendar and plant dimensions, authoring 27 analytical SQL queries using CTEs, window functions, and rankings.",
+          "Interactive BI & Web App: Built a 5-page Power BI dashboard (28 DAX measures tracking generation, financials, and renewable progress at 26.75% of the 60 GW target) and deployed a 5-page Streamlit app.",
+          "Executive Deliverables: Produced a 7-tab formula-driven Excel workbook, an executive PDF report, and a 13-slide presentation summarizing strategic insights."
         ],
         codeTitle: "// 04. SQL Revenue Realization & Window Growth Query (analysis_queries.sql)",
         sqlSnippet: `SELECT 
@@ -178,7 +180,7 @@ JOIN ntpc_financials f ON g.financial_year = f.financial_year
 ORDER BY g.fy_end_year;`,
         keyFindings: [
           "Revenue expanded 2.38x (9.06% 10-year CAGR) while EBITDA margin improved ~487 bps (25.92% to 30.79%) and Debt-to-Equity dropped from 1.69x to 1.32x.",
-          "Renewable capacity tripled (5.08 GW to 16.05 GW, 18.29% share), led by 9.2x Solar expansion (1,155 MW to 10,653 MW) and +52.0% YoY RE generation in FY26.",
+          "Renewable capacity tripled (5.08 GW to 16.05 GW, 26.75% of the 60 GW 2032 target), led by 9.2x Solar expansion and +52.0% YoY RE generation in FY26.",
           "Captive coal production quadrupled to 45.8 MMT (FY25), slashing coal imports to 2.3 MMT and cutting trade receivables from 70 to 31 days."
         ]
       }
@@ -191,9 +193,9 @@ ORDER BY g.fy_end_year;`,
       badge: "SQL & Data Modeling",
       featured: false,
       image: "assets/images/00_project_architecture.png",
-      summary: "Normalized relational warehouse integrating NTPC financial, generation, fuel security, and station registry tables with CTEs, LAG(), RANK(), and cumulative window analytics.",
-      tools: ["SQLite 3", "SQL", "Python (sqlite3)", "Star Schema", "Data Dictionary"],
-      impact: "Automated 27 executive queries tracking 60 GW 2032 progress, regional coal share (58.6% West+East), and CERC revenue/BU.",
+      summary: "Normalized relational warehouse with calendar and 39-plant dimensions, authoring 27 analytical SQL queries utilizing Joins, Subqueries, CTEs, LAG(), RANK(), and running-total aggregations.",
+      tools: ["SQLite 3", "SQL", "CTEs & Window Functions", "Star Schema"],
+      impact: "Tracked regional coal concentration (58.6% West+East), CERC revenue/BU, and 60 GW 2032 target gap.",
       links: {
         github: "https://github.com/AvinashSavana07/NTPC-Data-Analytics/tree/main/sql",
         demo: "https://ntpc-data-analytics.streamlit.app",
@@ -205,7 +207,7 @@ ORDER BY g.fy_end_year;`,
         methodology: [
           "Designed explicit foreign-key schemas (`schema.sql`) and automated ingestion (`database_setup.py`) into `ntpc_analytics.db`.",
           "Labeled every table row with `data_type` provenance (`Actual Reported` vs. `Illustrative Sample`) to guarantee auditability.",
-          "Authored 27 analytical SQL queries covering YoY window growth (`LAG`), cumulative totals, DENSE_RANK station sizing, and workforce productivity."
+          "Authored 27 analytical SQL queries covering YoY window growth (`LAG`), cumulative totals, `DENSE_RANK` station sizing, and workforce productivity."
         ],
         codeTitle: "// 04. Coal Fleet Regional Concentration & Target Gap Query",
         sqlSnippet: `SELECT 
@@ -228,27 +230,27 @@ ORDER BY total_mw DESC;`,
     },
     {
       id: "ntpc-powerbi-dax",
-      title: "5-Page Power BI Executive Dashboard & 28-Measure DAX Model",
+      title: "5-Page Power BI Dashboard, 28 DAX Measures & 7-Tab Excel Model",
       category: "bi",
       categories: ["bi"],
-      badge: "Business Intelligence & DAX",
+      badge: "BI & Executive Reporting",
       featured: false,
       image: "assets/images/pbi_03_financial_performance.png",
-      summary: "Executive Power BI Desktop report (.pbix + 5-page PDF) built on a custom JSON theme and 28 DAX measures spanning Executive Overview, Generation, Financials, Renewables, and Plant Fleet.",
-      tools: ["Power BI", "DAX", "Star Schema", "JSON Theme", "Excel Model"],
-      impact: "Unified 5 decision views with dynamic YoY growth, CUF, auxiliary consumption (6.85%), and 60 GW gauge tracking.",
+      summary: "Built a 5-page Power BI Desktop suite (28 DAX measures) paired with a live 5-page Streamlit web app, 7-tab formula-driven Excel workbook, executive PDF report, and 13-slide stakeholder deck.",
+      tools: ["Power BI (DAX)", "Microsoft Excel", "Streamlit", "Plotly"],
+      impact: "Unified 5 decision views tracking generation, financials, PLF benchmarks, and 26.75% progress to 60 GW RE target.",
       links: {
         github: "https://github.com/AvinashSavana07/NTPC-Data-Analytics/tree/main/powerbi",
         demo: "https://ntpc-data-analytics.streamlit.app",
         article: "#"
       },
       caseStudy: {
-        problem: "Leadership teams and recruiters needed an interactive drilldown across financial margins, thermal PLF benchmarks, and clean-energy targets without digging through raw tables.",
+        problem: "Decision-makers needed an interactive drilldown across financial margins, thermal PLF benchmarks, and clean-energy targets alongside executive-ready offline reporting.",
         dataset: "Connected Power BI star schema backed by the 8 processed NTPC datasets and custom `NTPC_Theme.json` visual palette.",
         methodology: [
           "Authored 28 reusable DAX measures (`DAX_Measures.md`) using `DIVIDE`, `CALCULATE`, `FILTER(ALLSELECTED(calendar))`, and `LASTNONBLANK`.",
-          "Built 5 cohesive report pages: Executive Overview, Power Generation Analytics, Financial Performance, Renewable Energy, and Plant Performance.",
-          "Paired the `.pbix` report with a static 5-page PDF export and a 7-tab formula-driven Excel workbook (`NTPC_Analytics.xlsx`)."
+          "Built 5 cohesive Power BI pages: Executive Overview, Power Generation Analytics, Financial Performance, Renewable Energy, and Plant Performance.",
+          "Produced a 7-tab formula-driven Excel workbook (`NTPC_Analytics.xlsx`), an executive PDF report, and a 13-slide presentation deck."
         ],
         codeTitle: "// 04. Power BI DAX Time-Intelligence & Target Measures",
         sqlSnippet: `Revenue YoY Growth % =
@@ -271,27 +273,27 @@ DIVIDE([Renewable Capacity (MW)], 60000, 0)`,
     },
     {
       id: "ntpc-statistical-eda",
-      title: "11-Year Financial Correlation & Energy Transition EDA",
+      title: "4-Notebook Python ETL, Statistical Correlation & Energy Transition EDA",
       category: "eda",
       categories: ["eda"],
-      badge: "Python EDA & Statistical Analysis",
+      badge: "Python ETL, EDA & Stats",
       featured: false,
       image: "assets/images/01_financial_trends.png",
-      summary: "4-notebook Python statistical investigation quantifying generation-to-revenue coupling (Pearson r = 0.96, p < 0.005), CERC tariff realization, and post-COVID operational recovery.",
-      tools: ["Python", "Pandas", "SciPy", "Matplotlib", "Seaborn", "Plotly"],
-      impact: "Proved r = 0.96 correlation between generation & revenue and quantified ₹433.6 Cr/BU realization (+22% vs FY21).",
+      summary: "Engineered a 4-notebook Pandas/NumPy workflow auditing schemas, standardizing units (MW, MU, BU, ₹ Cr), and computing YoY growth, margins, CUF, and statistical correlation (r = 0.96).",
+      tools: ["Python (Pandas, NumPy)", "SciPy", "Jupyter Notebook", "Matplotlib", "Seaborn"],
+      impact: "Standardized multi-unit filings and proved r = 0.96 generation-revenue coupling (p < 0.005).",
       links: {
         github: "https://github.com/AvinashSavana07/NTPC-Data-Analytics/tree/main/notebooks",
         demo: "https://ntpc-data-analytics.streamlit.app",
         article: "#"
       },
       caseStudy: {
-        problem: "Validating whether NTPC's multi-year revenue expansion was driven primarily by regulated capacity & generation scaling or temporary fuel cost pass-through shocks.",
+        problem: "Auditing multi-year energy disclosures with mixed capacity and generation units (MW, MU, BU, ₹ Crore) while testing whether revenue expansion tracked generation volume.",
         dataset: "4 executed Jupyter notebooks (`01_Data_Collection` through `04_Business_Insights`) across FY2016–FY2026 financial and generation series.",
         methodology: [
-          "Performed hypothesis testing & Pearson correlation (`SciPy`) between Gross Generation (BU) and Consolidated Revenue (₹ Cr).",
-          "Decomposed capacity utilization (PLF/PAF), solar vs. wind Capacity Utilization Factors (CUF), and coal import displacement.",
-          "Evaluated Pre-COVID (FY16–FY21) vs. Post-COVID (FY22–FY26) margin resilience and capital efficiency."
+          "Engineered a Pandas/NumPy ETL pipeline to audit schemas, validate data provenance, and standardize units across MW, MU, BU, and ₹ Cr.",
+          "Computed YoY growth rates, EBITDA & net profit margins, and Solar/Wind Capacity Utilization Factors (CUF).",
+          "Ran Pearson correlation & hypothesis tests (`SciPy`) between Gross Generation (BU) and Consolidated Revenue (₹ Cr)."
         ],
         codeTitle: "// 04. Python Statistical Coupling & Realization Check",
         sqlSnippet: `from scipy.stats import pearsonr
@@ -313,30 +315,106 @@ r_val, p_val = pearsonr(
 
   skills: {
     languages: [
-      { name: "SQL (SQLite, PostgreSQL)", level: "Star Schemas, CTEs, Window Functions (LAG, RANK), Joins" },
       { name: "Python", level: "Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly" },
-      { name: "DAX", level: "Time-Intelligence, CALCULATE, Filter Context, KPI Ratios" }
+      { name: "SQL (SQLite)", level: "Joins, Subqueries, CTEs, Window Functions, Aggregations" },
+      { name: "DAX", level: "28+ Measures, Time-Intelligence, Filter Context" }
     ],
     biTools: [
-      { name: "Power BI Desktop", level: "Multi-Page Reports (.pbix), Star Schema Modeling, Custom Themes" },
-      { name: "Streamlit", level: "Interactive Multi-Page Web Dashboards & Plotly Visuals" },
-      { name: "Microsoft Excel", level: "openpyxl Automation, Multi-Tab Financial Models, Native Charts" }
+      { name: "Power BI", level: "DAX, Interactive 5-Page Dashboards, Star Schemas" },
+      { name: "Microsoft Excel", level: "7-Tab Formula Models, Charts, Pivot Analysis" },
+      { name: "Tableau, Streamlit & Plotly", level: "Interactive Web Dashboards & Executive Visuals" }
     ],
     methodologies: [
-      { name: "Statistical EDA & Correlation", level: "Pearson r, Hypothesis Testing, Benchmark Spread Analysis" },
-      { name: "Financial & Operational KPIs", level: "EBITDA Margin, ROE, Debt/Equity, PLF/PAF, CUF, Working Capital" },
-      { name: "Executive Data Storytelling", level: "PDF Analytical Briefs, Stakeholder Decks, Decision Frameworks" }
+      { name: "ETL Pipelines & Data Cleaning", level: "Schema Auditing, Unit Standardization, Data Provenance" },
+      { name: "EDA & Statistical Analysis", level: "Hypothesis Testing, Correlation, Margin & CUF Modeling" },
+      { name: "Data Storytelling", level: "Executive PDF Reports & Stakeholder Presentations" }
     ],
     engineering: [
-      { name: "Relational Warehousing", level: "Normalized Schemas, Data Dictionaries, Provenance Tagging" },
-      { name: "ETL & Data Auditing", level: "Unit Standardization, Missing Value Checks, Cross-Source Validation" },
-      { name: "Git, GitHub & Jupyter", level: "Reproducible Notebooks, Version Control, Cloud Deployment" }
+      { name: "Git & GitHub", level: "Version Control, Repository Workflows, Deployment" },
+      { name: "Jupyter Notebook", level: "Reproducible 4-Stage Analytical Pipelines" },
+      { name: "Relational Data Warehousing", level: "9-Table Star Schemas & Data Dictionaries" }
     ]
   },
 
-  // Optional sections: populate these arrays with your real degree, internships, or certifications
-  // and they will render automatically in the Background & Credentials section.
   experience: [],
-  education: [],
-  certifications: []
+
+  education: [
+    {
+      institution: "Mohan Babu University",
+      location: "Tirupati, Andhra Pradesh",
+      degree: "B.Tech, Computer Science and Engineering (Data Science)",
+      period: "2023 – 2027 (Expected)",
+      gpa: "8.23 / 10 CGPA",
+      academics: [
+        "CGPA: 8.23 / 10",
+        "Class XII: 95.1%",
+        "Class X: 100%"
+      ],
+      focus: [
+        "Python & SQL Warehousing",
+        "Statistical Analysis & EDA",
+        "Power BI, Tableau & Excel",
+        "Data Storytelling"
+      ]
+    }
+  ],
+
+  certifications: [
+    {
+      name: "SQL for Data Analysis",
+      issuer: "LinkedIn Learning",
+      date: "Sep 2026",
+      track: "SQL",
+      skills: "Joins, Aggregations & Querying"
+    },
+    {
+      name: "SQL Hands-On Practice: Solve Business Problems",
+      issuer: "LinkedIn Learning",
+      date: "Sep 2026",
+      track: "SQL",
+      skills: "CTEs, Subqueries & Window Functions"
+    },
+    {
+      name: "Excel: Managing and Analyzing Data",
+      issuer: "LinkedIn Learning",
+      date: "Sep 2026",
+      track: "Excel",
+      skills: "Data Cleaning & Structured Analysis"
+    },
+    {
+      name: "Learning Excel: Data Analysis (2025)",
+      issuer: "LinkedIn Learning",
+      date: "Sep 2026",
+      track: "Excel",
+      skills: "Formulas, Models & KPI Tracking"
+    },
+    {
+      name: "Excel: Charts and Graphs In Depth",
+      issuer: "LinkedIn Learning",
+      date: "Sep 2026",
+      track: "Excel",
+      skills: "Executive Chart Design & Formatting"
+    },
+    {
+      name: "Analytical Thinking to Drive Insights",
+      issuer: "LinkedIn Learning",
+      date: "Sep 2026",
+      track: "Analytics",
+      skills: "Structured Problem Framing"
+    },
+    {
+      name: "Telling Stories with Data",
+      issuer: "LinkedIn Learning",
+      date: "Sep 2026",
+      track: "Storytelling",
+      skills: "Visual Narrative & Insight Framing"
+    },
+    {
+      name: "Stakeholder Communication Strategies that Stick",
+      issuer: "LinkedIn Learning",
+      date: "Sep 2026",
+      track: "Storytelling",
+      skills: "Executive Briefings & Alignment"
+    }
+  ]
 };

@@ -1164,17 +1164,105 @@ img {
 }
 
 /* ==========================================================================
-   OPTIONAL TIMELINE & CERTIFICATIONS
+   CREDENTIALS: EDUCATION & CERTIFICATIONS
    ========================================================================== */
-.timeline-section, .cert-section {
-  padding: 4.5rem 0;
+.credentials-section {
+  padding: 5rem 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.timeline-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+.education-feature-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 90, 20, 0.12) 0%, transparent 50%),
+    var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.edu-degree-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-bright);
+  margin-bottom: 0.45rem;
+}
+
+.edu-degree-badge svg {
+  width: 15px;
+  height: 15px;
+}
+
+.edu-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.edu-meta {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.edu-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.85rem;
+}
+
+.edu-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: flex-end;
+}
+
+.edu-score-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--accent-border);
+  color: #ffffff;
+}
+
+.edu-focus-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: flex-end;
+}
+
+.cert-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.cert-issuer-summary {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
 }
 
 .timeline-column-title {
@@ -1242,15 +1330,55 @@ img {
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .cert-card {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.cert-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.cert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cert-track {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-bright);
+  background-color: var(--accent-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.cert-date {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.cert-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -1616,7 +1744,7 @@ img {
    RESPONSIVE MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1024px) {
-  .skills-grid, .projects-grid {
+  .skills-grid, .projects-grid, .cert-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1634,9 +1762,14 @@ img {
 }
 
 @media (max-width: 880px) {
-  .hero-stage, .editorial-split, .contact-card, .timeline-layout {
+  .hero-stage, .editorial-split, .contact-card {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .edu-right, .edu-scores, .edu-focus-chips {
+    align-items: flex-start;
+    justify-content: flex-start;
   }
 
   .hero-right {
@@ -1704,7 +1837,7 @@ img {
     padding-bottom: 2.5rem;
   }
 
-  .showcase-gallery, .projects-grid, .skills-grid, .metrics-grid, .hero-pillars {
+  .showcase-gallery, .projects-grid, .skills-grid, .metrics-grid, .hero-pillars, .cert-grid {
     grid-template-columns: 1fr;
   }
 
