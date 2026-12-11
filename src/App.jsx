@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { portfolioData } from './data/portfolioData';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -16,66 +16,41 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [toast, setToast] = useState('');
 
-  const showToast = (msg) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 3400);
-  };
-
   useEffect(() => {
-    const ids = portfolioData.navLinks.map((n) => n.id);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-40% 0px -45% 0px' }
-    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(entry.target.id);
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
 
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+    portfolioData.navLinks.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
     });
 
     return () => observer.disconnect();
   }, []);
 
-  const handleDownloadResume = () => {
-    showToast('Downloading Avinash_Savana_Resume.pdf...');
+  const showToast = (message) => {
+    setToast(message);
+    window.setTimeout(() => setToast(''), 2600);
   };
 
   return (
-    <div className="min-h-screen pixar-canvas-bg text-[#F1F5F9]">
+    <div className="site-shell">
       <Navbar
         brand={portfolioData.profile.brand}
         navLinks={portfolioData.navLinks}
         activeSection={activeSection}
         onSelectSection={setActiveSection}
         resumeUrl={portfolioData.profile.resumePath}
-        onDownloadResume={handleDownloadResume}
       />
 
       <main>
-        <Hero
-          profile={portfolioData.profile}
-          testimonial={portfolioData.testimonial}
-          orbitalTechStack={portfolioData.orbitalTechStack}
-        />
-
+        <Hero profile={portfolioData.profile} />
+        <ProjectsSection projects={portfolioData.projects} onOpenModal={setSelectedProject} />
         <SkillsSection categories={portfolioData.skillsCategories} />
-
-        <ProjectsSection
-          projects={portfolioData.projects}
-          onOpenModal={setSelectedProject}
-        />
-
-        <TimelineSection
-          timeline={portfolioData.timeline}
-          certifications={portfolioData.certifications}
-        />
-
+        <TimelineSection timeline={portfolioData.timeline} certifications={portfolioData.certifications} />
         <ConnectSection profile={portfolioData.profile} onNotify={showToast} />
       </main>
 
@@ -85,22 +60,20 @@ export default function App() {
         socials={portfolioData.profile.socials}
       />
 
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
 
       <AnimatePresence>
         {toast && (
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 14 }}
+            exit={{ opacity: 0, y: 12 }}
             role="status"
-            className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 px-5 py-3 rounded-full glass-surface border-[#5693AF]/45 text-xs sm:text-sm font-medium text-[#F1F5F9] shadow-2xl"
+            className="toast-message"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#5693AF]" />
+            {toast.startsWith('Email') ? <Copy size={16} /> : <Check size={16} />}
             <span>{toast}</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
           </motion.div>
         )}
       </AnimatePresence>

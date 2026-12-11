@@ -1,240 +1,100 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import {
-  Github,
-  ExternalLink,
-  Code2,
-  BarChart2,
-  GraduationCap,
-  TrendingDown,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BarChart3, Code2, Database, Github } from 'lucide-react';
 
-function ChurnThumbnail() {
-  const bars = [
-    { label: 'M1', h: 78 },
-    { label: 'M3', h: 66 },
-    { label: 'M6', h: 52 },
-    { label: 'M9', h: 41 },
-    { label: 'M12', h: 31 },
-  ];
-
-  return (
-    <div className="w-full h-full bg-gradient-to-br from-[#0F1B24] via-[#0B141D] to-[#080F16] p-5 flex flex-col justify-between">
-      <div className="flex items-center justify-between">
-        <div className="inline-flex items-center gap-2 text-xs font-mono text-[#5693AF]">
-          <TrendingDown className="w-4 h-4" />
-          <span>CHURN RISK COHORTS</span>
+function ProjectArtwork({ type }) {
+  if (type === 'churn') {
+    return (
+      <div className="project-art churn-art" aria-label="Illustrative customer cohort chart">
+        <div className="art-heading"><span>COHORT RETENTION</span><span className="art-label">ANALYSIS</span></div>
+        <div className="retention-chart">
+          {[82, 72, 64, 52, 47, 39, 31, 28, 22, 19, 15, 12].map((height, index) => <i key={index} style={{ height: `${height}%` }} />)}
         </div>
-        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#8B9A6F]/20 text-[#C5BCA2] border border-[#8B9A6F]/30">
-          87.4% Recall
-        </span>
+        <div className="art-axis"><span>MONTH 01</span><span>MONTH 12</span></div>
+        <div className="art-watermark"><BarChart3 size={16} /> CUSTOMER ANALYTICS</div>
       </div>
-
-      <div className="grid grid-cols-5 gap-2.5 items-end h-28 my-3 px-2">
-        {bars.map((b) => (
-          <div key={b.label} className="flex flex-col items-center gap-1.5 h-full justify-end">
-            <div
-              className="w-full rounded-t-xl bg-gradient-to-t from-[#3D839E]/45 to-[#5693AF] shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"
-              style={{ height: `${b.h}%` }}
-            />
-            <span className="text-[10px] font-mono text-[#94A7B5]">{b.label}</span>
-          </div>
+    );
+  }
+  return (
+    <div className="project-art grades-art" aria-label="Illustrative grade distribution chart">
+      <div className="art-heading"><span>GRADE DISTRIBUTION</span><span className="art-label">JAVA</span></div>
+      <div className="grade-bars">
+        {[['A+', 84], ['A', 68], ['B+', 51], ['B', 34], ['C', 20]].map(([label, height]) => (
+          <div className="grade-column" key={label}><i style={{ height: `${height}%` }} /><span>{label}</span></div>
         ))}
       </div>
-
-      <div className="flex items-center justify-between text-[11px] font-mono text-[#94A7B5] pt-2 border-t border-white/10">
-        <span>Top Driver: Support Latency</span>
-        <span className="text-[#8B9A6F]">-18.4% Churn</span>
-      </div>
+      <div className="art-watermark"><Database size={16} /> ACADEMIC TRACKER</div>
     </div>
   );
 }
 
-function StudentGradeTrackerThumbnail() {
-  const bands = [
-    { label: 'A+', pct: 88, color: 'bg-[#5693AF]' },
-    { label: 'A', pct: 74, color: 'bg-[#8B9A6F]' },
-    { label: 'B+', pct: 56, color: 'bg-[#C5BCA2]' },
-  ];
-
+function ProjectLinks({ project }) {
   return (
-    <div className="w-full h-full bg-gradient-to-br from-[#0F1B24] via-[#0B141D] to-[#080F16] p-5 flex flex-col justify-between">
-      <div className="flex items-center justify-between">
-        <div className="inline-flex items-center gap-2 text-xs font-mono text-[#5693AF]">
-          <GraduationCap className="w-4 h-4" />
-          <span>ACADEMIC GPA ENGINE</span>
-        </div>
-        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#8B9A6F]/20 text-[#C5BCA2] border border-[#8B9A6F]/30">
-          Java · OOP
-        </span>
-      </div>
-
-      <div className="space-y-2.5 my-4">
-        {bands.map((band) => (
-          <div key={band.label} className="flex items-center gap-3 text-xs font-mono">
-            <span className="w-6 text-[#94A7B5]">{band.label}</span>
-            <div className="flex-1 h-2.5 rounded-full bg-white/[0.06] overflow-hidden">
-              <div className={`h-full rounded-full ${band.color}`} style={{ width: `${band.pct}%` }} />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex items-center justify-between text-[11px] font-mono text-[#94A7B5] pt-2 border-t border-white/10">
-        <span>Class Avg: 86.4%</span>
-        <span className="text-[#C5BCA2]">Top Score: 98.0%</span>
-      </div>
+    <div className="project-actions">
+      <a href={project.githubUrl} target="_blank" rel="noreferrer" className="text-link">View on GitHub <ArrowUpRight size={15} /></a>
+      {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="text-link text-link-dark">Live dashboard <ArrowUpRight size={15} /></a>}
     </div>
   );
 }
 
 export default function ProjectsSection({ projects, onOpenModal }) {
+  const featured = projects.find((project) => project.featured) || projects[0];
+  const supporting = projects.filter((project) => project.id !== featured.id);
+
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-12 max-w-2xl">
-          <span className="inline-block text-xs font-mono uppercase tracking-widest text-[#5693AF] mb-3">
-            // Selected Work
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-[#F1F5F9] mb-3">
-            Projects Showcase
-          </h2>
-          <p className="text-[#94A7B5] text-base">
-            Interactive dashboards, analytical pipelines, and structured data tools built with clean rounded precision.
-          </p>
+    <section id="projects" className="section projects-section">
+      <div className="container">
+        <div className="section-heading heading-row">
+          <div>
+            <p className="eyebrow section-eyebrow">Selected work <span>— 01 / 03</span></p>
+            <h2>Analysis built to<br /><span className="headline-mark">be used.</span></h2>
+          </div>
+          <p className="section-summary">From source data to decision-ready reporting. Here’s how I bring the pieces together.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {projects.map((project, idx) => {
-            const isFeatured = Boolean(project.featured);
+        <article className="featured-project">
+          <button type="button" className="featured-image project-image-button" onClick={() => onOpenModal(featured)} aria-label={`Open ${featured.title} case study`}>
+            <img src={featured.thumbnail} alt={`${featured.title} Power BI dashboard`} />
+            <span className="image-overline">POWER BI · EXECUTIVE OVERVIEW</span>
+            <span className="image-open"><ArrowUpRight size={19} /></span>
+          </button>
+          <div className="featured-copy">
+            <div className="project-kicker"><span className="project-number">01</span><span>{featured.badge}</span></div>
+            <h3>{featured.title}</h3>
+            <p className="project-subtitle">{featured.subtitle}</p>
+            <p className="project-description">{featured.description}</p>
 
-            return (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className={`rounded-3xl glass-surface glass-surface-hover overflow-hidden flex flex-col ${
-                  isFeatured ? 'lg:col-span-2 lg:grid lg:grid-cols-12' : ''
-                }`}
-              >
-                {/* Thumbnail */}
-                <div
-                  className={`relative bg-[#0B131B] overflow-hidden group ${
-                    isFeatured
-                      ? 'lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:h-full border-b lg:border-b-0 lg:border-r border-white/10'
-                      : 'aspect-[16/10] border-b border-white/10'
-                  }`}
-                >
-                  {project.thumbnail ? (
-                    <img
-                      src={project.thumbnail}
-                      alt={`${project.title} Dashboard Screenshot`}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : project.thumbnailType === 'churn' ? (
-                    <ChurnThumbnail />
-                  ) : (
-                    <StudentGradeTrackerThumbnail />
-                  )}
+            <div className="featured-metrics">
+              {featured.metrics.map((metric) => (
+                <div key={metric.label} className="metric-cell"><strong>{metric.value}</strong><span>{metric.label}</span></div>
+              ))}
+            </div>
 
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#080F16]/85 backdrop-blur-md text-[#5693AF] border border-[#5693AF]/35">
-                    {project.badge}
-                  </span>
-                </div>
+            <div className="project-stack">{featured.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            <div className="featured-actions">
+              <button type="button" className="button button-primary" onClick={() => onOpenModal(featured)}>Explore the case study <ArrowRight size={16} /></button>
+              <ProjectLinks project={featured} />
+            </div>
+          </div>
+        </article>
 
-                {/* Card Body */}
-                <div
-                  className={`p-6 sm:p-7 flex flex-col justify-between ${
-                    isFeatured ? 'lg:col-span-6' : 'flex-1'
-                  }`}
-                >
-                  <div>
-                    <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#F1F5F9] mb-1">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs font-mono text-[#C5BCA2] mb-3">
-                      {project.subtitle}
-                    </p>
-                    <p className="text-sm text-[#94A7B5] leading-relaxed mb-5">
-                      {project.description}
-                    </p>
-
-                    {project.metrics && (
-                      <div className="grid grid-cols-3 gap-2.5 mb-5">
-                        {project.metrics.map((m) => (
-                          <div
-                            key={m.label}
-                            className="rounded-2xl bg-[#080F16]/75 border border-white/10 px-3 py-2.5"
-                          >
-                            <div className="text-[10px] font-mono text-[#94A7B5] truncate">
-                              {m.label}
-                            </div>
-                            <div className="text-sm sm:text-base font-extrabold text-[#5693AF]">
-                              {m.value}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 rounded-full text-[11px] font-mono bg-white/[0.04] border border-white/10 text-[#C5BCA2]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                    <motion.button
-                      whileHover={{ scale: 1.04 }}
-                      whileTap={{ scale: 0.96 }}
-                      type="button"
-                      onClick={() => onOpenModal(project)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#5693AF]/15 text-[#5693AF] border border-[#5693AF]/35 hover:bg-[#5693AF] hover:text-[#080F16] transition-colors"
-                    >
-                      <Code2 className="w-3.5 h-3.5" />
-                      View Insights
-                    </motion.button>
-
-                    <div className="flex items-center gap-2.5">
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium text-[#F1F5F9] border border-white/15 hover:border-[#5693AF]/60 hover:text-[#5693AF] transition-colors"
-                        >
-                          <Github className="w-3.5 h-3.5" />
-                          GitHub
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <motion.a
-                          whileHover={{ scale: 1.04 }}
-                          whileTap={{ scale: 0.96 }}
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-[#5693AF] text-[#080F16] pixar-pill-3d hover:bg-[#437E99] transition-colors"
-                        >
-                          <BarChart2 className="w-3.5 h-3.5" />
-                          Live Demo
-                          <ExternalLink className="w-3 h-3" />
-                        </motion.a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            );
-          })}
+        <div className="supporting-heading"><h3>More projects</h3><span>Smaller builds, different questions.</span></div>
+        <div className="supporting-grid">
+          {supporting.map((project, index) => (
+            <article className="supporting-project" key={project.id}>
+              <button type="button" className="supporting-image project-image-button" onClick={() => onOpenModal(project)} aria-label={`Open ${project.title} details`}>
+                <ProjectArtwork type={project.thumbnailType} />
+                <span className="image-open"><ArrowUpRight size={18} /></span>
+              </button>
+              <div className="supporting-copy">
+                <div className="project-kicker"><span className="project-number">0{index + 2}</span><span>{project.badge}</span></div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="project-stack">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                <button type="button" className="text-link details-link" onClick={() => onOpenModal(project)}>Project details <ArrowRight size={15} /></button>
+                <ProjectLinks project={project} />
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

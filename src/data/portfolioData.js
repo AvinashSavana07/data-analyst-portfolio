@@ -1,6 +1,5 @@
 /**
- * Central Portfolio Configuration — Avinash Savana
- * Pixar 3D Animation Theme • Deep Slate (#080F16), Steel Blue (#5693AF), Olive-Khaki (#8B9A6F, #C5BCA2)
+ * Portfolio content for Savana Avinash.
  */
 
 export const portfolioData = {
@@ -10,7 +9,7 @@ export const portfolioData = {
     firstName: 'Avinash',
     role: 'Data Analyst',
     subtitle:
-      'I turn complex data into actionable insights, interactive dashboards, and visual stories.',
+      'I turn complex data into clear analysis, useful dashboards, and decisions people can act on.',
     summary:
       'Final-year B.Tech CSE (Data Science) student (8.23 CGPA) at Mohan Babu University skilled in Python, SQL, Power BI, Tableau, Excel, and statistical storytelling—seeking entry-level Data Analyst roles.',
     location: 'Tirupati, Andhra Pradesh, India',
@@ -26,28 +25,10 @@ export const portfolioData = {
 
   navLinks: [
     { id: 'home', label: 'Home' },
+    { id: 'projects', label: 'Work' },
     { id: 'skills', label: 'Skills' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'education', label: 'Education' },
-    { id: 'connect', label: 'Connect' },
-  ],
-
-  testimonial: {
-    quote:
-      'Avinash turned our raw data into interactive dashboards that revealed critical growth insights. Highly recommended!',
-    author: 'Sarah Jenkins',
-    role: 'Product Lead & Analytics Director',
-  },
-
-  // 7 chunky 3D Pixar-style floating data icons along the 3 orbital rings
-  orbitalTechStack: [
-    { id: 'python', name: 'Python', posClass: 'top-[4%] left-[12%] sm:left-[16%]', rotate: -10, delay: 0 },
-    { id: 'sql', name: 'SQL', posClass: 'top-[7%] right-[11%] sm:right-[14%]', rotate: 11, delay: 0.4 },
-    { id: 'powerbi', name: 'Power BI', posClass: 'top-[31%] -left-2 sm:left-[2%]', rotate: -8, delay: 0.8 },
-    { id: 'tableau', name: 'Tableau', posClass: 'top-[30%] -right-2 sm:right-[2%]', rotate: 9, delay: 1.2 },
-    { id: 'excel', name: 'Excel', posClass: 'top-[58%] -left-2 sm:left-[1%]', rotate: 7, delay: 1.6 },
-    { id: 'pandas', name: 'Pandas', posClass: 'top-[58%] -right-2 sm:right-[1%]', rotate: -9, delay: 2.0 },
-    { id: 'streamlit', name: 'Streamlit', posClass: 'bottom-[13%] left-[9%] sm:left-[12%]', rotate: -6, delay: 2.4 },
+    { id: 'education', label: 'About' },
+    { id: 'connect', label: 'Contact' },
   ],
 
   skillsCategories: [
