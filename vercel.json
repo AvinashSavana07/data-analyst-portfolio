@@ -1,5 +1,20 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "avinashsavana\\.vercel\\.app" }],
+      "destination": "https://avinash-savana.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "data-analyst-portfolio-tawny\\.vercel\\.app" }],
+      "destination": "https://avinash-savana.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
 }
