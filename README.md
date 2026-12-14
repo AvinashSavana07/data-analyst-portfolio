@@ -1,6 +1,6 @@
 # Avinash Savana — Data Analyst Portfolio
 
-A responsive portfolio for **Savana Avinash**, built with React, Vite, Tailwind CSS, Framer Motion, and Lucide icons. The site features a focused NTPC analytics case study, supporting projects, skills, education, certifications, and direct contact links.
+A responsive data analytics portfolio for **Savana Avinash**, built with React, Vite, Tailwind CSS, Framer Motion, and Lucide icons. The site showcases the end-to-end **NTPC Power & Financial Analytics (FY2016–FY2026)** case study with an interactive 5-page Power BI Desktop gallery, verified analytical modules (SQL & DAX excerpts), data-analytics skills, education, certifications, and direct contact links.
 
 ## Run locally
 

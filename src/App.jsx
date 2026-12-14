@@ -47,8 +47,14 @@ export default function App() {
       />
 
       <main>
-        <Hero profile={portfolioData.profile} />
-        <ProjectsSection projects={portfolioData.projects} onOpenModal={setSelectedProject} />
+        <Hero profile={portfolioData.profile} stats={portfolioData.heroStats} />
+        <ProjectsSection
+          projects={portfolioData.projects}
+          gallery={portfolioData.ntpcGallery}
+          deliverables={portfolioData.ntpcDeliverables}
+          provenanceNote={portfolioData.dataProvenanceNote}
+          onOpenModal={setSelectedProject}
+        />
         <SkillsSection categories={portfolioData.skillsCategories} />
         <TimelineSection timeline={portfolioData.timeline} certifications={portfolioData.certifications} />
         <ConnectSection profile={portfolioData.profile} onNotify={showToast} />

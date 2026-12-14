@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
 
-export default function Hero({ profile }) {
+export default function Hero({ profile, stats }) {
   return (
     <section id="home" className="hero-section">
       <div className="container hero-layout">
@@ -38,10 +38,12 @@ export default function Hero({ profile }) {
 
       <div className="container proof-strip" aria-label="NTPC project at a glance">
         <div className="proof-intro"><span>FEATURED CASE STUDY</span><strong>NTPC analytics</strong></div>
-        <div className="proof-stat"><strong>11</strong><span>fiscal years</span></div>
-        <div className="proof-stat"><strong>9</strong><span>database tables</span></div>
-        <div className="proof-stat"><strong>27</strong><span>SQL queries</span></div>
-        <div className="proof-stat"><strong>28</strong><span>DAX measures</span></div>
+        {stats.map((stat) => (
+          <div className="proof-stat" key={stat.label}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
         <a href="#projects" className="proof-link" aria-label="Jump to featured project"><ArrowUpRight size={20} /></a>
       </div>
     </section>
