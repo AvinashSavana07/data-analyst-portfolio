@@ -5,9 +5,21 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "avinashsavana\\.vercel\\.app" }],
+      "destination": "https://avinash-savana.vercel.app/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "avinashsavana\\.vercel\\.app" }],
       "destination": "https://avinash-savana.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "data-analyst-portfolio-tawny\\.vercel\\.app" }],
+      "destination": "https://avinash-savana.vercel.app/",
       "permanent": true
     },
     {
